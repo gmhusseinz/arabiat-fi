@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- iOS Safari Native-Like Full-Screen Web App Support (Add to Home Screen) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Arabiat F&I" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>حاسبة عروض التمويل والمقارنة — Arabiat Egypt (v1.2.2)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cairo for crisp executive Arabic typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f172a',
+            },
+            audi: {
+              red: '#bb0a30',
+              dark: '#111827',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Prevent iOS Safari auto-zoom when tapping form inputs on mobile */
+    @media (max-width: 768px) {
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    /* Large touch-friendly range slider for mobile fingers */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: #cbd5e1;
+      accent-color: #1e40af;
+      touch-action: manipulation;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #1e40af;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #1e40af;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.65rem, env(safe-area-inset-bottom));
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-header {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- Inline-Styled Guard Banner for iOS Quick Look (WhatsApp / Files Local Preview) -->
+  <noscript>
+    <div style="direction:rtl;font-family:system-ui,-apple-system,sans-serif;background:#7f1d1d;color:#ffffff;padding:16px;margin:12px;border-radius:14px;border:2px solid #fca5a5;line-height:1.7;font-size:15px;">
+      <div style="font-weight:900;font-size:17px;margin-bottom:6px;">⚠️ تنبيه لمستخدمي iPhone (عارض واتساب/الملفات)</div>
+      <div>نظام iPhone يمنع تشغيل الجافاسكريبت والتنسيقات عند فتح ملف <strong>HTML</strong> محليًا من واتساب أو تطبيق الملفات (Quick Look).</div>
+      <div style="margin-top:8px;background:rgba(255,255,255,0.14);padding:10px;border-radius:10px;">
+        <strong>الحل للتشغيل على iPhone:</strong> افتح التطبيق عبر <strong>الرابط الإلكتروني الخاص بالفرع (https://...)</strong> في متصفح <strong>Safari</strong> ثم اضغط <strong>مشاركة (Share) ← إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+      </div>
+    </div>
+  </noscript>
+
+  <!-- Print-Only Executive Header -->
+  <div class="hidden print-header border-b-2 border-slate-900 pb-3 mb-4 px-6 pt-4">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl font-black text-slate-900">Arabiat Egypt — عرض تمويل استرشادي</h1>
+        <p class="text-xs text-slate-600 mt-1">الفرع الرئيسي | حاسبة عروض التمويل والمقارنة (F&amp;I &amp; Trade-in Simulator v1.2.2)</p>
+      </div>
+      <div class="text-left text-xs text-slate-600">
+        <div id="print-date-label">التاريخ: —</div>
+        <div id="print-car-label" class="font-bold text-slate-900 mt-0.5">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header id="top-anchor" class="no-print bg-slate-900 text-white shadow-lg sm:sticky sm:top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Identity -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-700 flex items-center justify-center font-black text-base sm:text-lg shadow-inner shrink-0">
+            AE
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-sm sm:text-lg font-black tracking-tight truncate">Arabiat Egypt — مستشار F&amp;I</h1>
+              <span class="text-[10px] sm:text-[11px] font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30 px-1.5 sm:px-2 py-0.5 rounded-full">v1.2.2</span>
+            </div>
+            <p class="text-[11px] text-slate-300 truncate">
+              <span class="hidden sm:inline">4 بنوك حقيقية + حملة Audi × بنك القاهرة (0%–5%) | </span>تحديث النسب:
+              <span id="global-last-updated" class="font-bold text-amber-300">2026-11-29</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Action Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="window.print()" aria-label="طباعة أو حفظ PDF" class="cursor-pointer min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>🖨️</span>
+            <span class="hidden sm:inline">طباعة / PDF</span>
+          </button>
+          <button type="button" onclick="resetInputsToDefault()" aria-label="إعادة ضبط" class="cursor-pointer min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+            <span>🔄</span>
+            <span class="hidden sm:inline">إعادة ضبط</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs (2x2 on mobile, single row on desktop) -->
+      <nav class="mt-2.5 grid grid-cols-2 sm:flex gap-1.5" role="tablist">
+        <button id="tab-btn-1" type="button" onclick="switchTab(1)" class="tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-blue-600 text-white shadow">
+          <span>🏦</span>
+          <span class="truncate">مستشار الصالة</span>
+        </button>
+        <button id="tab-btn-2" type="button" onclick="switchTab(2)" class="tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+          <span>🔥</span>
+          <span class="truncate">عروض Audi</span>
+          <span class="text-[10px] bg-rose-600 text-white px-1.5 py-0.5 rounded-full font-black shrink-0">0%</span>
+        </button>
+        <button id="tab-btn-3" type="button" onclick="switchTab(3)" class="tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700">
+          <span>⚖️</span>
+          <span class="truncate">مقارنة 3 عروض</span>
+        </button>
+        <button id="tab-btn-4" type="button" onclick="switchTab(4)" class="tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30">
+          <span>⚙️</span>
+          <span class="truncate">غرفة المدير</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-3 sm:py-6 pb-28 md:pb-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: SHOWROOM SMART F&I ADVISOR (4 BANKS + AUTO PROMOS) -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-1" class="space-y-4 sm:space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-start">
+
+        <!-- INPUT COLUMN (4 cols on lg) -->
+        <div class="lg:col-span-4 space-y-3.5 no-print">
+
+          <!-- Card 1: Car & Pricing -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
+                <span>🚗</span> بيانات السيارة والسعر
+              </h2>
+              <span class="text-[11px] font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded-lg">إدخال سريع</span>
+            </div>
+
+            <!-- Car Model Preset + Free Text -->
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">اختر طراز سريع أو اكتب الموديل</label>
+              <select id="car-preset" onchange="applyCarPreset()" class="w-full min-h-[44px] rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none">
+                <option value="">— اختيار طراز سريع (أو إدخال يدوي بالأسفل) —</option>
+                <optgroup label="🔥 طرازات حملة Audi × بنك القاهرة (0% على 3 سنوات)">
+                  <option value="audi_a3_2026">2026 Audi A3 S.Line — 2,600,000 ج.م</option>
+                  <option value="audi_a6_adv_2026">2026 Audi A6 Advanced — 4,750,000 ج.م</option>
+                  <option value="audi_a6_sl_2026">2026 Audi A6 S.Line — 5,250,000 ج.م</option>
+                  <option value="audi_q7_2026">2026 Audi Q7 — 6,200,000 ج.م</option>
+                  <option value="audi_q8_2024">2024 Audi Q8 — 7,300,000 ج.م</option>
+                  <option value="audi_q8_2025">2025 Audi Q8 — 7,600,000 ج.م</option>
+                </optgroup>
+                <optgroup label="طرازات Arabiat Egypt الشائعة">
+                  <option value="vw_tiguan">Volkswagen Tiguan (سعر استرشادي 2,500,000)</option>
+                  <option value="vw_golf">Volkswagen Golf (سعر استرشادي 1,850,000)</option>
+                  <option value="vw_id4">Volkswagen ID.4 كهرباء (سعر استرشادي 2,400,000)</option>
+                  <option value="cupra_formentor">CUPRA Formentor (سعر استرشادي 2,650,000)</option>
+                  <option value="seat_ateca">SEAT Ateca (سعر استرشادي 1,950,000)</option>
+                  <option value="skoda_kodiaq">Škoda Kodiaq (سعر استرشادي 2,950,000)</option>
+                  <option value="kgm_torres">KGM Torres (سعر استرشادي 1,750,000)</option>
+                  <option value="citroen_c5">Citroën C5 Aircross (سعر استرشادي 1,900,000)</option>
+                </optgroup>
+              </select>
+              <input id="car-name" type="text" value="Volkswagen Tiguan 2026" oninput="recalculateAll()" placeholder="اسم السيارة والفئة (مثال: Audi Q7 2026)" class="mt-2 w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none" />
+            </div>
+
+            <!-- Car Price & Discount -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">سعر السيارة (ج.م)</label>
+                <input id="car-price" type="number" inputmode="numeric" min="100000" step="10000" value="2500000" oninput="onPriceOrDpChange('price')" class="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm font-black text-blue-900 focus:ring-2 focus:ring-blue-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">خصم / كاش باك (ج.م)</label>
+                <input id="car-discount" type="number" inputmode="numeric" min="0" step="5000" value="0" oninput="onPriceOrDpChange('discount')" class="w-full min-h-[44px] rounded-xl border border-slate-300 px-3 py-2 text-base sm:text-sm font-bold text-emerald-700 focus:ring-2 focus:ring-emerald-500 outline-none" />
+              </div>
+            </div>
+
+            <!-- Down Payment % and Amount -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-extrabold text-slate-700">الدفعة المقدمة (المقدم)</label>
+                <span id="dp-pct-badge" class="text-xs font-black bg-blue-700 text-white px-2.5 py-0.5 rounded-full">40%</span>
+              </div>
+              <input id="dp-slider" type="range" min="0" max="80" step="1" value="40" oninput="onPriceOrDpChange('slider')" class="w-full cursor-pointer my-1" />
+              <!-- Quick DP Pills -->
+              <div class="grid grid-cols-5 sm:flex sm:flex-wrap gap-1.5">
+                <button type="button" onclick="setQuickDp(20)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">20%</button>
+                <button type="button" onclick="setQuickDp(26)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">26%</button>
+                <button type="button" onclick="setQuickDp(30)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">30%</button>
+                <button type="button" onclick="setQuickDp(35)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">35%</button>
+                <button type="button" onclick="setQuickDp(40)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">40%</button>
+                <button type="button" onclick="setQuickDp(45)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">45%</button>
+                <button type="button" onclick="setQuickDp(50)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-blue-50 border border-blue-400 text-blue-800 text-xs font-black">50%</button>
+                <button type="button" onclick="setQuickDp(60)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">60%</button>
+                <button type="button" onclick="setQuickDp(70)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">70%</button>
+                <button type="button" onclick="setQuickDp(0)" class="cursor-pointer min-h-[36px] px-2 py-1.5 rounded-lg bg-white border border-slate-300 active:bg-blue-50 hover:border-blue-500 text-xs font-bold">0%</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-0.5">مبلغ المقدم (ج.م)</label>
+                  <input id="dp-amount" type="number" inputmode="numeric" min="0" step="10000" value="1000000" oninput="onPriceOrDpChange('dpAmount')" class="w-full min-h-[42px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-black text-slate-900 outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-500 mb-0.5">مبلغ التمويل (القرض)</label>
+                  <div id="loan-amount-display" class="w-full min-h-[42px] flex items-center rounded-lg border border-blue-200 bg-blue-50 px-2.5 py-1.5 text-sm font-black text-blue-900">1,500,000 ج.م</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tenor (Years) -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label class="text-xs font-extrabold text-slate-700">مدة التقسيط</label>
+                <span id="years-badge" class="text-xs font-black text-blue-800">5 سنوات (60 شهرًا)</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" onclick="setYears(1)" data-year="1" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">1س</button>
+                <button type="button" onclick="setYears(2)" data-year="2" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">2س</button>
+                <button type="button" onclick="setYears(3)" data-year="3" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">3س</button>
+                <button type="button" onclick="setYears(4)" data-year="4" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">4س</button>
+                <button type="button" onclick="setYears(5)" data-year="5" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700">5س</button>
+                <button type="button" onclick="setYears(6)" data-year="6" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">6س</button>
+                <button type="button" onclick="setYears(7)" data-year="7" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">7س</button>
+                <button type="button" onclick="setYears(8)" data-year="8" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">8س</button>
+                <button type="button" onclick="setYears(9)" data-year="9" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">9س</button>
+                <button type="button" onclick="setYears(10)" data-year="10" class="year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500">10س</button>
+              </div>
+              <input id="loan-years" type="hidden" value="5" />
+            </div>
+          </div>
+
+          <!-- Card 2: Customer Profile & Eligibility Filters (Collapsible on phones <768px) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleMobileAccordion('profile')" class="w-full p-3.5 sm:p-4 flex items-center justify-between text-right cursor-pointer md:cursor-default">
+              <div class="min-w-0">
+                <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
+                  <span>👤</span> ملف العميل وشروط الأهلية
+                </h2>
+                <p id="mobile-profile-summary" class="md:hidden text-[11px] font-bold text-blue-700 mt-0.5 truncate">موظف • زيرو • بنزين</p>
+              </div>
+              <span id="acc-arrow-profile" class="md:hidden text-xs font-black bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg shrink-0">تعديل ▼</span>
+            </button>
+
+            <div id="acc-body-profile" class="hidden md:block px-3.5 sm:px-4 pb-4 space-y-3.5 border-t border-slate-100 pt-3">
+              <!-- Employment Type -->
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1.5">طبيعة عمل العميل</label>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" onclick="setProfile('employment', 'employee')" data-group="employment" data-val="employee" class="prof-btn cursor-pointer min-h-[40px] py-2 px-1.5 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700">موظف</button>
+                  <button type="button" onclick="setProfile('employment', 'self')" data-group="employment" data-val="self" class="prof-btn cursor-pointer min-h-[40px] py-2 px-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">صاحب عمل</button>
+                  <button type="button" onclick="setProfile('employment', 'freelancer')" data-group="employment" data-val="freelancer" class="prof-btn cursor-pointer min-h-[40px] py-2 px-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">مهن حرة</button>
+                </div>
+              </div>
+
+              <!-- Vehicle Condition & Fuel -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1.5">حالة السيارة</label>
+                  <div class="grid grid-cols-2 gap-1">
+                    <button type="button" onclick="setProfile('condition', 'new')" data-group="condition" data-val="new" class="prof-btn cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700">زيرو</button>
+                    <button type="button" onclick="setProfile('condition', 'used')" data-group="condition" data-val="used" class="prof-btn cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">مستعمل</button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1.5">نوع الوقود</label>
+                  <div class="grid grid-cols-2 gap-1">
+                    <button type="button" onclick="setProfile('fuel', 'gas')" data-group="fuel" data-val="gas" class="prof-btn cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700">بنزين</button>
+                    <button type="button" onclick="setProfile('fuel', 'ev')" data-group="fuel" data-val="ev" class="prof-btn cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300">كهرباء ⚡</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Insurance & Inquiry Preference -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1.5">التأمين</label>
+                  <select id="filter-insurance" onchange="recalculateAll()" class="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="all">الكل (بتأمين + بدون)</option>
+                    <option value="with">بتأمين إجباري فقط</option>
+                    <option value="without">بدون تأمين إجباري فقط</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-600 mb-1.5">الاستعلام البنكي</label>
+                  <select id="filter-inquiry" onchange="recalculateAll()" class="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="standard">استعلام كامل متاح</option>
+                    <option value="no_work">بدون استعلام عمل</option>
+                    <option value="cd">بضمان شهادة ادخار</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Luxury Car Toggle -->
+              <div class="flex items-center justify-between gap-2 bg-amber-50/70 border border-amber-200 rounded-xl p-2.5">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-amber-900 flex items-center gap-1">
+                    <span>✨</span> تصنيف Luxury Car / Elite
+                  </div>
+                  <div class="text-[11px] text-amber-700">تلقائي لـ Audi / CUPRA أو ≥ 3 مليون</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input id="luxury-toggle" type="checkbox" onchange="onLuxuryManualToggle()" class="sr-only peer" />
+                  <div class="w-11 h-6 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full peer-checked:bg-amber-600 after:content-[''] after:absolute after:top-[2px] after:right-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Trade-in & Upfront Costs (Collapsible on phones <768px) -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleMobileAccordion('upfront')" class="w-full p-3.5 sm:p-4 flex items-center justify-between text-right cursor-pointer md:cursor-default">
+              <div class="min-w-0">
+                <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
+                  <span>🔁</span> الاستبدال (Trade-in) والمصاريف
+                </h2>
+                <p id="mobile-upfront-summary" class="md:hidden text-[11px] font-bold text-emerald-700 mt-0.5 truncate">تأمين 2.5% • بدون استبدال</p>
+              </div>
+              <span id="acc-arrow-upfront" class="md:hidden text-xs font-black bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg shrink-0">فتح ▼</span>
+            </button>
+
+            <div id="acc-body-upfront" class="hidden md:block px-3.5 sm:px-4 pb-4 space-y-3.5 border-t border-slate-100 pt-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-600">هل يوجد سيارة مستعملة للاستبدال؟</span>
+                <label class="flex items-center gap-1.5 text-xs font-extrabold text-blue-700 cursor-pointer">
+                  <input id="tradein-toggle" type="checkbox" onchange="toggleTradeInPanel()" class="w-5 h-5 rounded accent-blue-700" />
+                  <span>تفعيل الاستبدال</span>
+                </label>
+              </div>
+
+              <!-- Trade-in Inputs -->
+              <div id="tradein-panel" class="hidden bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 space-y-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-emerald-900 mb-0.5">تقييم السيارة المستعملة (ج.م)</label>
+                    <input id="tradein-value" type="number" inputmode="numeric" min="0" step="10000" value="500000" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-sm font-black text-emerald-900 outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-emerald-900 mb-0.5">متبقي قرض قائم عليها (ج.م)</label>
+                    <input id="tradein-loan" type="number" inputmode="numeric" min="0" step="10000" value="0" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-sm font-bold text-rose-700 outline-none" />
+                  </div>
+                </div>
+                <div id="tradein-net-summary" class="text-xs font-extrabold text-emerald-900 bg-white/80 rounded-lg px-2.5 py-1.5 border border-emerald-200">
+                  صافي قيمة الاستبدال المخصومة من كاش الاستلام: 500,000 ج.م
+                </div>
+              </div>
+
+              <!-- Upfront Extra Costs -->
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">تأمين السنة 1 (%)</label>
+                  <input id="ins-rate-pct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.5" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">باقة البروتكشن (ج.م)</label>
+                  <input id="protection-fee" type="number" inputmode="numeric" min="0" step="1000" value="0" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">ترخيص تقديري (ج.م)</label>
+                  <input id="license-fee" type="number" inputmode="numeric" min="0" step="1000" value="0" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none" />
+                </div>
+                <div class="flex items-end">
+                  <label class="w-full min-h-[42px] flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-lg py-1.5 px-2 text-xs font-bold text-slate-800 cursor-pointer">
+                    <input id="gift-ins-toggle" type="checkbox" onchange="recalculateAll()" class="w-4 h-4 accent-emerald-600" />
+                    <span>🎁 تأمين هدية</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RESULTS COLUMN (8 cols on lg) -->
+        <div id="tab1-results-anchor" class="lg:col-span-8 space-y-4 scroll-mt-4">
+
+          <!-- Live Executive Summary Banner -->
+          <div class="bg-gradient-to-l from-slate-900 via-blue-950 to-slate-900 text-white rounded-2xl p-4 sm:p-5 shadow-md print-card">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold text-blue-300">ملخص عرض الصالة الحي</div>
+                <h2 id="summary-car-title" class="text-lg sm:text-xl font-black text-white mt-0.5 truncate">Volkswagen Tiguan 2026</h2>
+                <p id="summary-profile-subtitle" class="text-xs text-slate-300 mt-0.5">موظف • زيرو (بنزين) • المدة: 5 سنوات (60 شهرًا)</p>
+              </div>
+              <div class="no-print flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="copyTop3WhatsApp()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-extrabold transition flex items-center gap-1">
+                  <span>📋</span> نسخ أفضل 3 عروض
+                </button>
+                <button type="button" onclick="sendTop3WhatsApp()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition flex items-center gap-1 shadow">
+                  <span>💬</span> واتساب مباشر
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4">
+              <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                <div class="text-[10px] sm:text-[11px] text-slate-300 font-bold">صافي سعر السيارة</div>
+                <div id="kpi-net-price" class="text-sm sm:text-base font-black text-white mt-0.5">2,500,000 ج.م</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                <div class="text-[10px] sm:text-[11px] text-slate-300 font-bold">الدفعة المقدمة</div>
+                <div id="kpi-down-payment" class="text-sm sm:text-base font-black text-blue-200 mt-0.5">1,000,000 ج.م (40%)</div>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5 border border-white/10">
+                <div class="text-[10px] sm:text-[11px] text-slate-300 font-bold">مبلغ التمويل</div>
+                <div id="kpi-loan-amount" class="text-sm sm:text-base font-black text-white mt-0.5">1,500,000 ج.م</div>
+              </div>
+              <div class="bg-emerald-500/20 rounded-xl p-2.5 border border-emerald-400/40">
+                <div class="text-[10px] sm:text-[11px] text-emerald-200 font-bold">أقل قسط مؤهل</div>
+                <div id="kpi-best-monthly" class="text-sm sm:text-base font-black text-amber-300 mt-0.5">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-Detected Audi Special Campaign Hint Banner -->
+          <div id="audi-promo-hint" class="hidden no-print bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5 min-w-0 flex-1">
+              <span class="text-xl shrink-0">🔥</span>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-black text-rose-900">هذا الطراز مشمول بحملة Audi × بنك القاهرة الحصرية!</div>
+                <p id="audi-promo-hint-text" class="text-xs text-rose-800 mt-0.5 leading-relaxed"></p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="applyAudiPromoConditions()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm">
+                ⚡ فعّل شروط العرض (50% • 3س)
+              </button>
+              <button type="button" onclick="switchTab(2)" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-white hover:bg-rose-100 text-rose-800 border border-rose-300 text-xs font-extrabold">
+                بوابة Audi ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Smart Upsell Tip Banner (+5% DP Savings) -->
+          <div id="upsell-tip-banner" class="hidden no-print bg-amber-50 border border-amber-300 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5 flex-1 min-w-0">
+              <span class="text-lg shrink-0">💡</span>
+              <p id="upsell-tip-text" class="text-xs text-amber-950 leading-relaxed"></p>
+            </div>
+            <button id="upsell-apply-btn" type="button" class="cursor-pointer min-h-[36px] px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shrink-0">
+              تطبيق الشريحة الأعلى ↗
+            </button>
+          </div>
+
+          <!-- Eligible Bank Offers Grid -->
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
+                <span>🏆</span> البرامج البنكية المؤهلة (مرتبة من أقل قسط شهري)
+                <span id="eligible-count-badge" class="text-xs font-black bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full">0</span>
+              </h3>
+              <div class="no-print flex items-center gap-1.5 text-xs">
+                <span class="text-slate-500 font-bold">تصفية البنك:</span>
+                <select id="bank-filter-select" onchange="recalculateAll()" class="min-h-[36px] rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs font-bold text-slate-800 outline-none">
+                  <option value="all">جميع البنوك (4 + العروض)</option>
+                  <option value="AUDI_PROMO">🔥 حملة Audi × بنك القاهرة</option>
+                  <option value="ABE">البنك الزراعي المصري</option>
+                  <option value="BDC">بنك القاهرة</option>
+                  <option value="SAIB">بنك SAIB</option>
+                  <option value="ADIB">مصرف ADIB</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="offers-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <!-- Dynamically rendered offer cards -->
+            </div>
+          </div>
+
+          <!-- Excluded Programs Transparency Drawer -->
+          <div class="no-print bg-white rounded-2xl border border-slate-200 overflow-hidden">
+            <button type="button" onclick="toggleExcludedDrawer()" class="cursor-pointer w-full px-4 py-3 flex items-center justify-between text-right bg-slate-50 hover:bg-slate-100 transition">
+              <div class="flex items-center gap-2">
+                <span>🛡️</span>
+                <span class="text-xs sm:text-sm font-extrabold text-slate-800">لماذا تم استبعاد بعض البرامج؟ (شفافية شروط الأهلية)</span>
+                <span id="excluded-count-badge" class="text-[11px] font-black bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full">0</span>
+              </div>
+              <span id="excluded-arrow" class="text-slate-500 font-black text-sm">▼</span>
+            </button>
+            <div id="excluded-drawer-body" class="hidden p-4 border-t border-slate-200 max-h-64 overflow-y-auto">
+              <ul id="excluded-list" class="space-y-1.5 text-xs text-slate-600"></ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: DEDICATED AUDI × BANQUE DU CAIRE CAMPAIGN PORTAL   -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-2" class="hidden space-y-5">
+      <!-- Campaign Hero Banner -->
+      <div class="bg-gradient-to-l from-slate-950 via-slate-900 to-rose-950 text-white rounded-2xl p-4 sm:p-5 shadow-lg border border-rose-500/30 print-card">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="inline-flex items-center gap-2 bg-rose-600/30 border border-rose-400/40 text-rose-200 text-[11px] font-black px-3 py-1 rounded-full mb-2">
+              <span>🔥</span> حملة حصرية لفترة محدودة أو حتى نفاد الكمية
+            </div>
+            <h2 class="text-lg sm:text-2xl font-black tracking-tight">عروض Audi الخاصة بالتعاون مع بنك القاهرة</h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              مقدم <strong class="text-white">50%</strong> •
+              <strong class="text-emerald-300">0% بدون فوائد</strong> على 3 سنوات •
+              <strong class="text-amber-300">3.70%</strong> على 4 سنوات •
+              <strong class="text-blue-300">5.00%</strong> على 5 سنوات
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-xl p-3 text-xs space-y-1 border border-white/15 w-full sm:w-auto">
+            <div><span class="text-slate-300">المصاريف الإدارية:</span> <strong id="audi-rule-admin" class="text-amber-300">2.5% من القرض</strong></div>
+            <div><span class="text-slate-300">التأمين الإجباري (من خلالنا):</span> <strong id="audi-rule-ins" class="text-amber-300">1.8% من السعر + 350 ج.م</strong></div>
+            <div><span class="text-slate-300">الحد الأدنى للمقدم:</span> <strong class="text-emerald-300">50% من سعر السيارة</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Official Audi Model Selector Cards -->
+      <div class="no-print">
+        <h3 class="text-sm font-black text-slate-900 mb-2.5 flex items-center gap-1.5">
+          <span>🚘</span> اختر طراز Audi المشمول في العرض (6 طرازات رسمية):
+        </h3>
+        <div id="audi-models-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Optional Adjustments for Selected Audi Model -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-slate-100 pb-2">
+          <h3 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
+            <span>🎛️</span> تخصيص عرض العميل للطراز المختار:
+            <span id="audi-selected-title" class="text-rose-700">—</span>
+          </h3>
+          <button type="button" onclick="sendAudiToMainComparator()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold transition">
+            🏦 قارن هذا الطراز مع باقي البنوك الـ 4 ↗
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">نسبة المقدم (الحد الأدنى 50%)</label>
+            <div class="flex items-center gap-2">
+              <input id="audi-dp-pct" type="number" inputmode="numeric" min="50" max="85" step="1" value="50" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-black text-slate-900 outline-none focus:ring-2 focus:ring-rose-500" />
+              <span class="text-xs font-black text-slate-500">%</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">تقييم استبدال Trade-in (ج.م)</label>
+            <input id="audi-tradein-val" type="number" inputmode="numeric" min="0" step="25000" value="0" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-emerald-300 bg-emerald-50/40 px-3 py-2 text-sm font-black text-emerald-900 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">قرض قائم على المستعملة (ج.م)</label>
+            <input id="audi-tradein-loan" type="number" inputmode="numeric" min="0" step="25000" value="0" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-rose-700 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">باقة بروتكشن اختيارية (ج.م)</label>
+            <input id="audi-protection" type="number" inputmode="numeric" min="0" step="5000" value="0" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">ترخيص تقديري (ج.م)</label>
+            <input id="audi-license" type="number" inputmode="numeric" min="0" step="5000" value="0" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-bold text-slate-900 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Upfront Cost Breakdown Strip for Selected Audi Model -->
+      <div id="audi-upfront-strip" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 print-card">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- 3-Year / 4-Year / 5-Year Side-by-Side Comparison Cards -->
+      <div id="audi-tenors-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Full Audi Campaign WhatsApp Export -->
+      <div class="no-print flex flex-wrap items-center justify-center gap-2.5">
+        <button type="button" onclick="copyAudiFullWhatsApp()" class="cursor-pointer min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-xs sm:text-sm font-black flex items-center gap-2 transition">
+          <span>📋</span>
+          <span>نسخ عرض Audi الكامل (3 و4 و5 سنوات)</span>
+        </button>
+        <button type="button" onclick="sendAudiFullWhatsApp()" class="cursor-pointer min-h-[44px] px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black shadow-md flex items-center gap-2 transition">
+          <span>💬</span>
+          <span>إرسال عرض Audi الكامل واتساب مباشر</span>
+        </button>
+        <button type="button" onclick="window.print()" class="cursor-pointer min-h-[44px] px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-black shadow-md flex items-center gap-2 transition">
+          <span>🖨️</span>
+          <span>طباعة / PDF</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: FREE 3-SCENARIO COMPARATOR (FLAT / PMT / 0% / CASH) -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-3" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-black text-slate-900">⚖️ مقارنة 3 سيناريوهات حرة جنبًا إلى جنب (Flat / متناقصة PMT / 0% / كاش)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">مثالية لمقارنة أي عرض خاص، بنك خامس غير مدرج، أو عرض "بدون فوائد" أمام العميل مباشرة.</p>
+          </div>
+          <div class="no-print flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyFreePreset('zero3y')" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">⚡ قالب: 3 سنوات 0% (مقدم 50%)</button>
+            <button type="button" onclick="applyFreePreset('flatVsPmt')" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-extrabold">📊 قالب: مقطوعة vs متناقصة vs كاش</button>
+            <button type="button" onclick="copyFree3WhatsApp()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 text-xs font-extrabold">📋 نسخ المقارنة</button>
+            <button type="button" onclick="sendFree3WhatsApp()" class="cursor-pointer min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">💬 واتساب مباشر</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">اسم السيارة</label>
+            <input id="free-car-name" type="text" value="Volkswagen Tiguan 2026" oninput="renderFreeComparator()" class="w-full min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">سعر السيارة (ج.م)</label>
+            <input id="free-car-price" type="number" inputmode="numeric" min="100000" step="10000" value="2500000" oninput="renderFreeComparator()" class="w-full min-h-[40px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black text-blue-900 outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">صافي الاستبدال Trade-in (ج.م)</label>
+            <input id="free-tradein" type="number" inputmode="numeric" min="0" step="10000" value="0" oninput="renderFreeComparator()" class="w-full min-h-[40px] rounded-lg border border-emerald-300 bg-white px-2.5 py-1.5 text-xs font-black text-emerald-800 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Editable Scenario Cards -->
+      <div id="free-scenarios-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: MANAGER RATE STUDIO (NO-CODE RATE MANAGEMENT)      -->
+    <!-- ========================================================= -->
+    <section id="tab-panel-4" class="hidden space-y-5 no-print">
+      <!-- Warning Banner -->
+      <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl">🔐</span>
+          <div>
+            <h2 class="text-sm sm:text-base font-black text-red-900">وضع مدير الفرع — لتحديث نسب البنوك والعروض فقط (لا يُفتح أمام العميل)</h2>
+            <p class="text-xs text-red-700 mt-0.5">
+              أي تعديل يُحفظ تلقائيًا في المتصفح (<code class="font-mono font-bold">localStorage</code>) وينعكس فورًا على شاشة الصالة. يمكنك تصدير ملف الإعدادات (<code class="font-mono font-bold">JSON</code>) وتوزيعه على الفريق في ثوانٍ.
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="exportConfigJSON()" class="cursor-pointer min-h-[38px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">⬇️ تصدير JSON للفريق</button>
+          <label class="min-h-[38px] inline-flex items-center px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold cursor-pointer">
+            ⬆️ استيراد JSON
+            <input type="file" accept=".json" onchange="importConfigJSON(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="openResetConfirmModal()" class="cursor-pointer min-h-[38px] px-3.5 py-2 rounded-xl bg-white hover:bg-red-100 text-red-700 border border-red-300 text-xs font-extrabold">♻️ استعادة النسب الأصلية</button>
+        </div>
+      </div>
+
+      <!-- Global Settings & Bank Admin Fees -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h3 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">1. الإعدادات العامة والمصاريف الإدارية للبنوك</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ تحديث النسب</label>
+            <input id="mgr-last-updated" type="text" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">إدارية SAIB %</label>
+            <input id="mgr-admin-saib" type="number" inputmode="decimal" step="0.1" min="0" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">إدارية ADIB %</label>
+            <input id="mgr-admin-adib" type="number" inputmode="decimal" step="0.1" min="0" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">إدارية بنك القاهرة %</label>
+            <input id="mgr-admin-bdc" type="number" inputmode="decimal" step="0.1" min="0" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">إدارية الزراعي ABE %</label>
+            <input id="mgr-admin-abe" type="number" inputmode="decimal" step="0.1" min="0" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="saveManagerGeneralSettings()" class="cursor-pointer min-h-[40px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold">💾 حفظ الإعدادات العامة</button>
+        </div>
+      </div>
+
+      <!-- Manager Audi Campaign Editor -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <h3 class="text-sm font-black text-slate-900">2. إدارة حملة Audi × بنك القاهرة (تعديل الأسعار والنسب أو إضافة طراز)</h3>
+          <span class="text-[11px] font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-full">مربوط فوريًا بتبويب 1 و2</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">فائدة 3 سنوات %</label>
+            <input id="mgr-audi-r3" type="number" inputmode="decimal" step="0.1" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">فائدة 4 سنوات %</label>
+            <input id="mgr-audi-r4" type="number" inputmode="decimal" step="0.1" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">فائدة 5 سنوات %</label>
+            <input id="mgr-audi-r5" type="number" inputmode="decimal" step="0.1" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">إدارية العرض %</label>
+            <input id="mgr-audi-admin" type="number" inputmode="decimal" step="0.1" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">تأمين العرض %</label>
+            <input id="mgr-audi-inspct" type="number" inputmode="decimal" step="0.1" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-600 mb-0.5">ثابت التأمين (ج.م)</label>
+            <input id="mgr-audi-insfix" type="number" inputmode="numeric" step="50" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-black" />
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2 font-black">سنة الموديل</th>
+                <th class="p-2 font-black">اسم الطراز</th>
+                <th class="p-2 font-black">السعر الرسمي (ج.م)</th>
+                <th class="p-2 font-black">الحالة</th>
+                <th class="p-2 font-black text-center">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="mgr-audi-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <!-- Add New Model to Promo Campaign -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100">
+          <input id="new-audi-year" type="text" placeholder="سنة الموديل (مثال: 2026)" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="new-audi-car" type="text" placeholder="اسم الطراز (مثال: Audi Q5 S.Line)" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="new-audi-price" type="number" inputmode="numeric" step="50000" placeholder="السعر (ج.م)" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <button type="button" onclick="addAudiCampaignModel()" class="cursor-pointer min-h-[40px] rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-extrabold py-2 px-3">+ إضافة طراز للعرض</button>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="button" onclick="saveManagerAudiSettings()" class="cursor-pointer min-h-[40px] px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">💾 حفظ تعديلات حملة Audi</button>
+        </div>
+      </div>
+
+      <!-- Manager Custom Bank / Program Quick Add -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <h3 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">3. إضافة برنامج أو بنك جديد سريع (مثل CIB / الأهلي / QNB / كونتكت)</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
+          <input id="custom-bank-name" type="text" placeholder="اسم البنك (مثال: بنك CIB)" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="custom-prog-name" type="text" placeholder="اسم البرنامج (مثال: مقدم 30% موظف)" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="custom-min-dp" type="number" inputmode="numeric" min="0" max="90" placeholder="أقل مقدم %" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="custom-rate" type="number" inputmode="decimal" step="0.1" min="0" max="40" placeholder="الفائدة المقطوعة %" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <input id="custom-admin" type="number" inputmode="decimal" step="0.1" min="0" max="10" value="0" placeholder="إدارية %" class="min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+          <button type="button" onclick="addCustomBankProgram()" class="cursor-pointer min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3">+ إضافة للشاشة</button>
+        </div>
+        <div id="custom-programs-list" class="space-y-1.5"></div>
+      </div>
+
+      <!-- Rate Adjustment Quick Table for Standard 4 Banks -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+          <h3 class="text-sm font-black text-slate-900">4. تعديل فوري لنسب الفائدة (إضافة أو طرح فرق % على بنك بالكامل)</h3>
+          <span class="text-[11px] text-slate-500 font-bold">مثال: اكتب -0.5 عند خفض الفائدة نصف بالمئة أو +1 عند زيادتها</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs font-black text-slate-800 mb-1">فرق نسبة بنك SAIB (%)</div>
+            <input id="mgr-delta-saib" type="number" inputmode="decimal" step="0.1" value="0" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black" />
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs font-black text-slate-800 mb-1">فرق نسبة مصرف ADIB (%)</div>
+            <input id="mgr-delta-adib" type="number" inputmode="decimal" step="0.1" value="0" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black" />
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs font-black text-slate-800 mb-1">فرق نسبة بنك القاهرة (%)</div>
+            <input id="mgr-delta-bdc" type="number" inputmode="decimal" step="0.1" value="0" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black" />
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs font-black text-slate-800 mb-1">فرق نسبة الزراعي ABE (%)</div>
+            <input id="mgr-delta-abe" type="number" inputmode="decimal" step="0.1" value="0" class="w-full min-h-[38px] rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-black" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="button" onclick="saveManagerDeltas()" class="cursor-pointer min-h-[40px] px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold">💾 تطبيق فروق النسب</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Executive Disclaimer Footer -->
+  <footer class="mt-auto bg-slate-100 border-t border-slate-200 py-3.5 px-4 text-center pb-24 md:pb-4">
+    <p class="text-[11px] sm:text-xs font-bold text-slate-600 max-w-4xl mx-auto">
+      ⚠️ <strong>تنويه استرشادي (Arabiat Egypt):</strong> كافة الأرقام والأقساط والمصاريف المعروضة استرشادية وتخضع للشروط النهائية وموافقة جهة التمويل وتقييم السيارة المستعملة وتوافر السيارة وقت التعاقد.
+    </p>
+  </footer>
+
+  <!-- Mobile-Only Floating Live Summary Bar (Phones <768px on Tab 1) -->
+  <div id="mobile-sticky-bar" class="md:hidden no-print fixed bottom-0 inset-x-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-t border-slate-700 shadow-2xl px-3 pt-2.5 safe-bottom">
+    <div class="flex items-center justify-between gap-2 max-w-xl mx-auto">
+      <div class="min-w-0">
+        <div class="text-[10px] font-bold text-slate-300 flex items-center gap-1.5">
+          <span>أقل قسط مؤهل</span>
+          <span id="mob-bar-count" class="bg-blue-600 text-white px-1.5 py-0.5 rounded-full font-black">0</span>
+        </div>
+        <div id="mob-bar-monthly" class="text-base font-black text-amber-300 truncate leading-tight">—</div>
+        <div id="mob-bar-bank" class="text-[10px] font-semibold text-emerald-300 truncate">—</div>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="scrollToEl('tab1-results-anchor')" class="cursor-pointer min-h-[40px] px-3 py-2 rounded-xl bg-blue-600 active:bg-blue-700 text-white text-xs font-black shadow">
+          العروض ↓
+        </button>
+        <button type="button" onclick="scrollToEl('top-anchor')" aria-label="العودة للأعلى" class="cursor-pointer min-h-[40px] px-2.5 py-2 rounded-xl bg-slate-800 active:bg-slate-700 border border-slate-600 text-white text-xs font-black">
+          ↑
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom In-App Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-5 space-y-4 border border-slate-200">
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">♻️</span>
+        <h3 class="text-base font-black text-slate-900">تأكيد استعادة الإعدادات الأصلية</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        هل تريد إعادة جميع نسب البنوك الأربعة وحملة Audi × بنك القاهرة إلى القيم الرسمية الأصلية وحذف التعديلات المحلية؟
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeResetConfirmModal()" class="cursor-pointer px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">إلغاء</button>
+        <button type="button" onclick="confirmResetConfig()" class="cursor-pointer px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold">نعم، استعادة الأصلية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces native alert()) -->
+  <div id="toast-box" class="hidden fixed bottom-24 md:bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-extrabold flex items-center gap-2 border border-slate-700 max-w-[92vw] text-center no-print">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">تم التنفيذ بنجاح</span>
+  </div>
+
+  <script>
+    /* =========================================================================
+       ARABIAT EGYPT — F&I & TRADE-IN SIMULATOR ENGINE (v1.2.1 Clean Verified)
+       Single-File Standalone Engine | Zero Commission Exposure | Strict QA
+       Includes: SAIB, ADIB, Banque du Caire (17 Official Codes), ABE (+Freelancer),
+                 and Banque du Caire × Audi Special Campaign (6 Models: 0%/3.7%/5%)
+       ========================================================================= */
+
+    const STORAGE_KEY = 'arabiat_egypt_fi_config_v1_2';
+
+    const DEFAULT_CONFIG = {
+      lastUpdated: '2026-11-29',
+      adminFees: {
+        SAIB: 0,
+        ADIB: 0,
+        BDC: 2.0,
+        ABE: 0
+      },
+      rateDeltas: {
+        SAIB: 0,
+        ADIB: 0,
+        BDC: 0,
+        ABE: 0
+      },
+      audiCampaign: {
+        bankCode: 'AUDI_PROMO',
+        bankName: 'بنك القاهرة — عرض Audi الحصري',
+        minDownPct: 50,
+        adminPct: 2.5,
+        insurancePct: 1.8,
+        insuranceFixed: 350,
+        rates: { 3: 0.0, 4: 3.7, 5: 5.0 },
+        models: [
+          { id: 'audi_a3_2026', year: '2026', car: 'Audi A3 S.Line', price: 2600000, active: true },
+          { id: 'audi_a6_adv_2026', year: '2026', car: 'Audi A6 Advanced', price: 4750000, active: true },
+          { id: 'audi_a6_sl_2026', year: '2026', car: 'Audi A6 S.Line', price: 5250000, active: true },
+          { id: 'audi_q7_2026', year: '2026', car: 'Audi Q7', price: 6200000, active: true },
+          { id: 'audi_q8_2024', year: '2024', car: 'Audi Q8', price: 7300000, active: true },
+          { id: 'audi_q8_2025', year: '2025', car: 'Audi Q8', price: 7600000, active: true }
+        ]
+      },
+      customPrograms: []
+    };
+
+    const SHOWROOM_PRESETS = {
+      vw_tiguan: { name: 'Volkswagen Tiguan 2026', price: 2500000, fuel: 'gas', luxury: false },
+      vw_golf: { name: 'Volkswagen Golf 2026', price: 1850000, fuel: 'gas', luxury: false },
+      vw_id4: { name: 'Volkswagen ID.4 (كهرباء)', price: 2400000, fuel: 'ev', luxury: false },
+      cupra_formentor: { name: 'CUPRA Formentor 2026', price: 2650000, fuel: 'gas', luxury: true },
+      seat_ateca: { name: 'SEAT Ateca 2026', price: 1950000, fuel: 'gas', luxury: false },
+      skoda_kodiaq: { name: 'Škoda Kodiaq 2026', price: 2950000, fuel: 'gas', luxury: false },
+      kgm_torres: { name: 'KGM Torres 2026', price: 1750000, fuel: 'gas', luxury: false },
+      citroen_c5: { name: 'Citroën C5 Aircross 2026', price: 1900000, fuel: 'gas', luxury: false }
+    };
+
+    let appConfig = loadConfig();
+    let activeTab = 1;
+    let selectedAudiModelId = 'audi_a3_2026';
+    let luxuryManualOverride = false;
+    let latestEligibleOffers = [];
+
+    let profileState = {
+      employment: 'employee',
+      condition: 'new',
+      fuel: 'gas'
+    };
+
+    let freeScenarios = [
+      { title: 'السيناريو 1: تمويل مقطوع (Flat)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 2.5, giftIns: false },
+      { title: 'السيناريو 2: عرض 3 سنوات بدون فوائد', mode: 'zero', dpPct: 50, years: 3, rate: 0, adminPct: 2.5, insPct: 1.8, giftIns: false },
+      { title: 'السيناريو 3: فائدة متناقصة (PMT)', mode: 'reducing', dpPct: 30, years: 5, rate: 24.0, adminPct: 2.0, insPct: 2.5, giftIns: false }
+    ];
+
+    /* -------------------------------------------------------------------------
+       1. CONFIG PERSISTENCE (localStorage + JSON Export/Import)
+       ------------------------------------------------------------------------- */
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return deepClone(DEFAULT_CONFIG);
+        const parsed = JSON.parse(raw);
+        return {
+          ...deepClone(DEFAULT_CONFIG),
+          ...parsed,
+          adminFees: { ...DEFAULT_CONFIG.adminFees, ...(parsed.adminFees || {}) },
+          rateDeltas: { ...DEFAULT_CONFIG.rateDeltas, ...(parsed.rateDeltas || {}) },
+          audiCampaign: {
+            ...deepClone(DEFAULT_CONFIG.audiCampaign),
+            ...(parsed.audiCampaign || {}),
+            rates: { ...DEFAULT_CONFIG.audiCampaign.rates, ...((parsed.audiCampaign && parsed.audiCampaign.rates) || {}) },
+            models: (parsed.audiCampaign && Array.isArray(parsed.audiCampaign.models) && parsed.audiCampaign.models.length > 0)
+              ? parsed.audiCampaign.models
+              : deepClone(DEFAULT_CONFIG.audiCampaign.models)
+          },
+          customPrograms: Array.isArray(parsed.customPrograms) ? parsed.customPrograms : []
+        };
+      } catch (e) {
+        return deepClone(DEFAULT_CONFIG);
+      }
+    }
+
+    function saveConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+      } catch (e) {
+        console.warn('localStorage unavailable:', e);
+      }
+      updateGlobalLastUpdated();
+    }
+
+    function updateGlobalLastUpdated() {
+      const el = document.getElementById('global-last-updated');
+      if (el) el.textContent = appConfig.lastUpdated || '2026-11-29';
+    }
+
+    /* -------------------------------------------------------------------------
+       2. FINANCIAL MATH UTILITIES (Flat Rate, PMT, Effective Reducing APR)
+       ------------------------------------------------------------------------- */
+    function fmtMoney(val) {
+      const num = Math.round(Number(val) || 0);
+      return num.toLocaleString('en-US') + ' ج.م';
+    }
+
+    function fmtPct(val, digits = 2) {
+      return (Number(val) || 0).toFixed(digits) + '%';
+    }
+
+    function calcPMT(principal, annualRateDecimal, months) {
+      if (months <= 0 || principal <= 0) return 0;
+      if (annualRateDecimal <= 0) return principal / months;
+      const r = annualRateDecimal / 12;
+      return principal * (r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
+    }
+
+    function calcEffectiveReducingAPR(principal, monthlyPayment, months) {
+      if (principal <= 0 || months <= 0) return 0;
+      const minMonthly = principal / months;
+      if (monthlyPayment <= minMonthly + 0.01) return 0;
+      let low = 0.0;
+      let high = 2.0;
+      for (let i = 0; i < 60; i++) {
+        const mid = (low + high) / 2;
+        if (calcPMT(principal, mid, months) < monthlyPayment) {
+          low = mid;
+        } else {
+          high = mid;
+        }
+      }
+      return ((low + high) / 2) * 100;
+    }
+
+    function calcFlatLoan(loan, flatRatePct, years) {
+      const months = years * 12;
+      const safeRate = Math.max(0, Number(flatRatePct) || 0);
+      const totalInterest = loan * (safeRate / 100) * years;
+      const totalRepayable = loan + totalInterest;
+      const monthly = months > 0 ? totalRepayable / months : 0;
+      const equivReducingApr = calcEffectiveReducingAPR(loan, monthly, months);
+      const minIncomeDBR = monthly * 2;
+      return {
+        months,
+        flatRatePct: safeRate,
+        totalInterest,
+        totalRepayable,
+        monthly,
+        equivReducingApr,
+        minIncomeDBR
+      };
+    }
+
+    /* -------------------------------------------------------------------------
+       3. BANK SCHEDULES DATABASE (4 VERIFIED BANKS + AUDI CAMPAIGN)
+       ------------------------------------------------------------------------- */
+    function getAdibBucketIndex(years) {
+      if (years <= 2) return 0;
+      if (years <= 5) return 1;
+      if (years <= 7) return 2;
+      if (years <= 10) return 3;
+      return -1;
+    }
+
+    function getAbeFreelancerRate(dpTier, years) {
+      const table = {
+        40: [13.5, 14.0, 14.5, 16.0],
+        50: [12.5, 13.0, 13.5, 14.5],
+        60: [12.5, 13.0, 13.5, 14.5]
+      };
+      const row = table[dpTier];
+      if (!row || years > 8) return null;
+      if (years === 1) return row[0];
+      if (years <= 3) return row[1];
+      if (years <= 5) return row[2];
+      return row[3];
+    }
+
+    function findMatchingAudiModel(carNameText, presetVal) {
+      const models = appConfig.audiCampaign.models.filter(m => m.active);
+      if (presetVal) {
+        const byId = models.find(m => m.id === presetVal);
+        if (byId) return byId;
+      }
+      const norm = (carNameText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!norm.includes('audi')) return null;
+      if (norm.includes('q8')) {
+        if (norm.includes('2024')) return models.find(m => m.id === 'audi_q8_2024') || models.find(m => m.car.toLowerCase().includes('q8'));
+        return models.find(m => m.id === 'audi_q8_2025') || models.find(m => m.car.toLowerCase().includes('q8'));
+      }
+      if (norm.includes('q7')) return models.find(m => m.car.toLowerCase().includes('q7')) || null;
+      if (norm.includes('a6')) {
+        if (norm.includes('adv')) return models.find(m => m.car.toLowerCase().includes('advanced')) || null;
+        return models.find(m => m.car.toLowerCase().includes('a6') && m.car.toLowerCase().includes('s')) || models.find(m => m.car.toLowerCase().includes('a6')) || null;
+      }
+      if (norm.includes('a3')) return models.find(m => m.car.toLowerCase().includes('a3')) || null;
+      return null;
+    }
+
+    function evaluateAllOffers(ctx) {
+      const eligible = [];
+      const excluded = [];
+      const {
+        netPrice, dpPct, downPayment, loan, years,
+        employment, condition, fuel, insuranceFilter, inquiryFilter,
+        isLuxury, insRatePct, giftIns, protectionFee, licenseFee, netTradeIn,
+        matchedAudiModel
+      } = ctx;
+
+      const pushOffer = (offer) => {
+        if (insuranceFilter === 'with' && !offer.insuranceRequired) {
+          excluded.push(`${offer.bankName} (${offer.programName}): مستبعد لأن الفلتر مضبوط على "بتأمين إجباري فقط".`);
+          return;
+        }
+        if (insuranceFilter === 'without' && offer.insuranceRequired) {
+          excluded.push(`${offer.bankName} (${offer.programName}): يشترط تأمينًا إجباريًا والفلتر مضبوط على "بدون تأمين".`);
+          return;
+        }
+
+        const calc = calcFlatLoan(loan, offer.ratePct, years);
+        const adminFee = Math.round(loan * ((offer.adminPct || 0) / 100));
+
+        let insFee = 0;
+        if (offer.isAudiPromo) {
+          insFee = Math.round(netPrice * (appConfig.audiCampaign.insurancePct / 100) + appConfig.audiCampaign.insuranceFixed);
+        } else if (offer.insuranceRequired && !giftIns) {
+          insFee = Math.round(netPrice * (insRatePct / 100));
+        }
+
+        const grossUpfront = downPayment + adminFee + insFee + protectionFee + licenseFee;
+        const netCashOut = Math.max(0, grossUpfront - netTradeIn);
+        const tradeInSurplus = Math.max(0, netTradeIn - grossUpfront);
+
+        eligible.push({
+          ...offer,
+          ...calc,
+          adminFee,
+          insFee,
+          grossUpfront,
+          netCashOut,
+          tradeInSurplus
+        });
+      };
+
+      /* A. AUDI × BANQUE DU CAIRE SPECIAL CAMPAIGN */
+      if (matchedAudiModel) {
+        const camp = appConfig.audiCampaign;
+        const campRate = camp.rates[years];
+        if (condition !== 'new') {
+          excluded.push(`${camp.bankName}: العرض خاص بسيارات Audi الزيرو فقط.`);
+        } else if (dpPct < camp.minDownPct) {
+          excluded.push(`${camp.bankName} (${matchedAudiModel.car}): يشترط مقدم ${camp.minDownPct}% على الأقل (المقدم الحالي ${dpPct}%).`);
+        } else if (campRate === undefined) {
+          excluded.push(`${camp.bankName} (${matchedAudiModel.car}): العرض متاح لمدد 3 أو 4 أو 5 سنوات فقط (المدة الحالية ${years}س).`);
+        } else if (employment === 'freelancer') {
+          excluded.push(`${camp.bankName} (${matchedAudiModel.car}): يتطلب إثبات دخل/موافقة بنكية قياسية (غير مخصص لفئة بدون إثبات).`);
+        } else {
+          pushOffer({
+            bankCode: 'AUDI_PROMO',
+            bankName: camp.bankName,
+            programName: `عرض ${matchedAudiModel.year} ${matchedAudiModel.car} (${years} سنوات)`,
+            programCode: years === 3 ? 'PROMO-0%' : `PROMO-${years}Y`,
+            ratePct: campRate,
+            adminPct: camp.adminPct,
+            insuranceRequired: true,
+            isAudiPromo: true,
+            badges: [
+              years === 3 ? '🔥 0% بدون فوائد' : `🔥 فائدة مخفضة ${campRate}%`,
+              `إدارية ${camp.adminPct}%`,
+              `تأمين إجباري ${camp.insurancePct}% + ${camp.insuranceFixed} ج.م`
+            ],
+            notes: `عرض حصري لفترة محدودة أو حتى نفاد الكمية بالتعاون مع بنك القاهرة (مقدم ${camp.minDownPct}% فأكثر).`
+          });
+        }
+      }
+
+      /* B. BANK SAIB */
+      if (condition === 'used') {
+        excluded.push('بنك SAIB: الجداول المعتمدة حاليًا لسيارات التوكيلات الزيرو فقط.');
+      } else if (employment === 'freelancer') {
+        excluded.push('بنك SAIB: لا يشمل جدول مهن حرة بدون إثبات دخل (متاح بالبنك الزراعي المصري).');
+      } else if (inquiryFilter === 'cd') {
+        excluded.push('بنك SAIB: لا يوجد جدول بضمان شهادة ادخار مضاف حاليًا.');
+      } else if (years > 7) {
+        excluded.push(`بنك SAIB: الحد الأقصى للمدة 7 سنوات (المدة الحالية ${years} سنوات).`);
+      } else {
+        const delta = Number(appConfig.rateDeltas.SAIB) || 0;
+        const adminPct = Number(appConfig.adminFees.SAIB) || 0;
+        const isEmp = employment === 'employee';
+
+        if (inquiryFilter === 'no_work') {
+          if (fuel === 'ev') {
+            excluded.push('بنك SAIB (50% بدون استعلام عمل): متاح للسيارات البنزين فقط (مستبعد للكهرباء).');
+          } else if (dpPct < 50) {
+            excluded.push(`بنك SAIB (50% بدون استعلام عمل): يشترط مقدم 50% على الأقل (الحالي ${dpPct}%).`);
+          } else {
+            pushOffer({
+              bankCode: 'SAIB',
+              bankName: 'بنك SAIB',
+              programName: 'برنامج 50% بدون استعلام عمل (بنزين فقط)',
+              programCode: 'SAIB-NO-INQ',
+              ratePct: 15.0 + delta,
+              adminPct,
+              insuranceRequired: false,
+              badges: ['بدون مصاريف إدارية 0%', 'بدون استعلام عمل', 'بنزين فقط'],
+              notes: 'متاح بمقدم 50% فأكثر لسيارات البنزين فقط بدون استعلام عمل.'
+            });
+          }
+        } else {
+          if (dpPct < 26) {
+            excluded.push('بنك SAIB: أقل مقدم متاح هو 26% بتأمين إجباري للبنزين (أو 40% للكهرباء).');
+          } else if (fuel === 'ev' && dpPct < 40) {
+            excluded.push('بنك SAIB: شرائح 26% و30% للبنزين فقط — السيارات الكهربائية تبدأ من مقدم 40%.');
+          } else {
+            let tierName = '';
+            let withInsRate = null;
+            let noInsRate = null;
+            let fuelTag = 'كهرباء/بنزين';
+
+            if (dpPct >= 60) {
+              tierName = 'شريحة 60%';
+              noInsRate = isEmp ? 12.5 : 13.5;
+            } else if (dpPct >= 50) {
+              tierName = 'شريحة 50%';
+              withInsRate = isEmp ? 12.0 : 12.5;
+              noInsRate = isEmp ? 13.0 : 13.5;
+            } else if (dpPct >= 40) {
+              tierName = 'شريحة 40%';
+              withInsRate = isEmp ? 12.5 : 13.0;
+              noInsRate = isEmp ? 13.5 : 14.0;
+            } else if (dpPct >= 30) {
+              tierName = 'شريحة 30% للتوكيلات';
+              withInsRate = isEmp ? 13.5 : 14.5;
+              noInsRate = isEmp ? 14.5 : 15.5;
+              fuelTag = 'بنزين فقط';
+            } else {
+              tierName = 'شريحة 26% للتوكيلات';
+              withInsRate = isEmp ? 13.5 : 14.5;
+              fuelTag = 'بنزين فقط';
+            }
+
+            if (withInsRate !== null) {
+              pushOffer({
+                bankCode: 'SAIB',
+                bankName: 'بنك SAIB',
+                programName: `${tierName} — ${isEmp ? 'موظف' : 'صاحب عمل'} (بتأمين)`,
+                programCode: `SAIB-${dpPct >= 50 ? 50 : dpPct >= 40 ? 40 : dpPct >= 30 ? 30 : 26}I`,
+                ratePct: withInsRate + delta,
+                adminPct,
+                insuranceRequired: true,
+                badges: ['مصاريف إدارية 0%', 'بتأمين إجباري', fuelTag],
+                notes: 'برامج بنك SAIB بدون مصاريف إدارية — شريحة التوكيلات المعتمدة.'
+              });
+            }
+            if (noInsRate !== null) {
+              pushOffer({
+                bankCode: 'SAIB',
+                bankName: 'بنك SAIB',
+                programName: `${tierName} — ${isEmp ? 'موظف' : 'صاحب عمل'} (بدون تأمين)`,
+                programCode: `SAIB-${dpPct >= 60 ? 60 : dpPct >= 50 ? 50 : dpPct >= 40 ? 40 : 30}N`,
+                ratePct: noInsRate + delta,
+                adminPct,
+                insuranceRequired: false,
+                badges: ['مصاريف إدارية 0%', 'بدون تأمين', fuelTag],
+                notes: 'بدون تأمين إجباري وبدون مصاريف إدارية.'
+              });
+            }
+          }
+        }
+      }
+
+      /* C. ADIB — ABU DHABI ISLAMIC BANK */
+      if (condition === 'used') {
+        excluded.push('مصرف ADIB: الجداول المرفقة مخصصة للسيارات الزيرو.');
+      } else if (employment === 'freelancer') {
+        excluded.push('مصرف ADIB: يتطلب استعلام منزل وعمل (غير متاح لفئة بدون إثبات دخل).');
+      } else if (inquiryFilter !== 'standard') {
+        excluded.push('مصرف ADIB: البرامج المدرجة بنظام استعلام منزل وعمل فقط.');
+      } else if (dpPct < 20) {
+        excluded.push(`مصرف ADIB: أقل مقدم متاح هو 20% بتأمين إجباري (الحالي ${dpPct}%).`);
+      } else {
+        const delta = Number(appConfig.rateDeltas.ADIB) || 0;
+        const adminPct = Number(appConfig.adminFees.ADIB) || 0;
+        const bIdx = getAdibBucketIndex(years);
+        const bucketLabel = ['1–2 سنة', '3–5 سنوات', '6–7 سنوات', '8–10 سنوات'][bIdx];
+
+        const adibStd = [
+          { minDp: 60, withIns: null, noIns: [13.85, 12.84, 14.04, 15.25] },
+          { minDp: 55, withIns: [13.63, 12.58, 13.75, 14.93], noIns: [14.29, 13.23, 14.49, 15.75] },
+          { minDp: 50, withIns: [13.99, 12.97, 14.20, 15.42], noIns: [14.65, 13.63, 14.95, 16.25] },
+          { minDp: 45, withIns: [14.12, 13.07, 14.31, 15.55], noIns: [14.79, 13.72, 15.06, 16.37] },
+          { minDp: 40, withIns: [14.49, 13.46, 14.76, 16.04], noIns: [15.16, 14.13, 15.52, 16.88] },
+          { minDp: 35, withIns: [15.03, 14.55, 16.01, 17.43], noIns: [15.70, 15.22, 16.78, 18.28] },
+          { minDp: 30, withIns: [15.39, 14.96, 16.47, 17.94], noIns: [16.07, 15.63, 17.25, 18.79] },
+          { minDp: 20, withIns: [15.54, 15.12, 16.66, null], noIns: null }
+        ];
+
+        const matchedTier = adibStd.find(t => dpPct >= t.minDp);
+        if (matchedTier) {
+          if (matchedTier.withIns && matchedTier.withIns[bIdx] !== null) {
+            pushOffer({
+              bankCode: 'ADIB',
+              bankName: 'مصرف أبوظبي الإسلامي (ADIB)',
+              programName: `مقدم ${matchedTier.minDp}% بتأمين إجباري (${bucketLabel})`,
+              programCode: `ADIB-${matchedTier.minDp}I`,
+              ratePct: matchedTier.withIns[bIdx] + delta,
+              adminPct,
+              insuranceRequired: true,
+              badges: ['إدارية هدية 0% + كاش باك', 'موظف/صاحب عمل نفس الربح', 'بتأمين إجباري'],
+              notes: 'مصاريف إدارية هدية + كاش باك هدية — استعلام منزل وعمل.'
+            });
+          } else if (matchedTier.minDp === 20 && years > 7) {
+            excluded.push('مصرف ADIB (مقدم 20%): أقصى مدة تقسيط 7 سنوات فقط (غير متاح لـ 8–10 سنوات).');
+          }
+
+          if (matchedTier.noIns && matchedTier.noIns[bIdx] !== null) {
+            pushOffer({
+              bankCode: 'ADIB',
+              bankName: 'مصرف أبوظبي الإسلامي (ADIB)',
+              programName: `مقدم ${matchedTier.minDp}% بدون تأمين (${bucketLabel})`,
+              programCode: `ADIB-${matchedTier.minDp}N`,
+              ratePct: matchedTier.noIns[bIdx] + delta,
+              adminPct,
+              insuranceRequired: false,
+              badges: ['إدارية هدية 0% + كاش باك', 'بدون تأمين', 'موظف/صاحب عمل نفس الربح'],
+              notes: 'مصاريف إدارية هدية + كاش باك هدية — بدون تأمين إجباري.'
+            });
+          }
+        }
+
+        if (isLuxury && dpPct >= 40) {
+          const luxTier = dpPct >= 50
+            ? { dp: 50, rates: [14.32, 13.30, 14.57, 15.83] }
+            : { dp: 40, rates: [14.82, 13.79, 15.14, 16.46] };
+          pushOffer({
+            bankCode: 'ADIB',
+            bankName: 'مصرف أبوظبي الإسلامي (ADIB)',
+            programName: `✨ برنامج Luxury Car — مقدم ${luxTier.dp}% بدون تأمين`,
+            programCode: `ADIB-LUX-${luxTier.dp}`,
+            ratePct: luxTier.rates[bIdx] + delta,
+            adminPct,
+            insuranceRequired: false,
+            badges: ['✨ Luxury Car', 'إدارية هدية 0% + كاش باك', 'بدون تأمين'],
+            notes: 'جدول لاكشري كار المميز بدون تأمين (مدد 1–2، 3–5، 6–7، و9–10 سنوات).'
+          });
+        }
+      }
+
+      /* D. BANQUE DU CAIRE (BDC — 17 Official Codes) */
+      if (employment === 'freelancer') {
+        excluded.push('بنك القاهرة: لا يوجد برنامج مهن حرة بدون إثبات دخل ضمن الجدول القياسي.');
+      } else {
+        const delta = Number(appConfig.rateDeltas.BDC) || 0;
+        const stdAdmin = Number(appConfig.adminFees.BDC) || 0;
+        const yIdx = years - 1;
+        const isEmp = employment === 'employee';
+
+        if (inquiryFilter === 'cd') {
+          const r723 = [10.7, 10.7, 10.8, 11.1, 11.3, 11.7, 12.0, 12.5, 12.8, null][yIdx];
+          if (r723 === null) {
+            excluded.push('بنك القاهرة (كود 723 بضمان شهادة 17%): أقصى مدة تقسيط 9 سنوات.');
+          } else {
+            pushOffer({
+              bankCode: 'BDC',
+              bankName: 'بنك القاهرة',
+              programName: 'تمويل بضمان شهادة عائد 17%',
+              programCode: 'كود 723',
+              ratePct: r723 + delta,
+              adminPct: stdAdmin,
+              insuranceRequired: false,
+              badges: ['كود 723', 'بضمان شهادة 17%', 'موافقة سريعة'],
+              notes: 'بضمان شهادة ادخار عائد 17% (حتى 9 سنوات).'
+            });
+          }
+        } else if (condition === 'used') {
+          if (dpPct < 50) {
+            excluded.push('بنك القاهرة (مستعمل كود 761/763): يشترط مقدم 50% على الأقل للسيارات المستعملة.');
+          } else if (years > 5) {
+            excluded.push('بنك القاهرة (مستعمل كود 761/763): أقصى مدة للسيارات المستعملة 5 سنوات.');
+          } else {
+            const code = isEmp ? 'كود 761' : 'كود 763';
+            const rWith = [13.0, 13.0, 13.3, 13.6, 14.0][yIdx];
+            const rNo = [13.6, 13.6, 13.9, 14.3, 14.75][yIdx];
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مستعمل 50% بتأمين', programCode: code,
+              ratePct: rWith + delta, adminPct: stdAdmin, insuranceRequired: true,
+              badges: [code, 'سيارات مستعملة', 'بتأمين إجباري'],
+              notes: 'برنامج السيارات المستعملة حتى 5 سنوات.'
+            });
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مستعمل 50% بدون تأمين', programCode: code,
+              ratePct: rNo + delta, adminPct: stdAdmin, insuranceRequired: false,
+              badges: [code, 'سيارات مستعملة', 'بدون تأمين'],
+              notes: 'برنامج السيارات المستعملة بدون تأمين حتى 5 سنوات.'
+            });
+          }
+        } else if (inquiryFilter === 'no_work') {
+          if (dpPct < 45) {
+            excluded.push(`بنك القاهرة (كود 762 بدون استعلام): يشترط مقدم 45% على الأقل (الحالي ${dpPct}%).`);
+          } else {
+            const r762 = [11.9, 11.8, 12.0, 12.3, 12.6, 13.1, 13.5, 14.0, 14.3, 14.6][yIdx];
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 45% بدون استعلام', programCode: 'كود 762',
+              ratePct: r762 + delta, adminPct: stdAdmin, insuranceRequired: false,
+              badges: ['كود 762', 'بدون استعلام', 'حتى 10 سنوات'],
+              notes: 'برنامج 45% بدون استعلام (موظف وصاحب عمل).'
+            });
+          }
+        } else {
+          if (dpPct < 30) {
+            if (isEmp) {
+              const r944 = [13.47, 13.45, 13.75, 14.12, 14.52, 15.11, 15.52, 16.11, 16.50, 16.88][yIdx];
+              pushOffer({
+                bankCode: 'BDC', bankName: 'بنك القاهرة',
+                programName: 'مقدم Zero% (بدون تحويل راتب — موظف)', programCode: 'كود 944',
+                ratePct: r944 + delta, adminPct: stdAdmin, insuranceRequired: true,
+                badges: ['كود 944', 'بدون مقدم (Zero%)', 'حتى 10 سنوات'],
+                notes: 'متاح للموظفين بدون تحويل راتب من مقدم 0%.'
+              });
+            } else {
+              const r945 = [14.64, 14.65, 15.02, 15.46, 15.93, null, null, null, null, null][yIdx];
+              if (r945 !== null) {
+                pushOffer({
+                  bankCode: 'BDC', bankName: 'بنك القاهرة',
+                  programName: 'مقدم Zero% (صاحب نشاط)', programCode: 'كود 945',
+                  ratePct: r945 + delta, adminPct: stdAdmin, insuranceRequired: true,
+                  badges: ['كود 945', 'بدون مقدم (Zero%)', 'حتى 5 سنوات'],
+                  notes: 'متاح لأصحاب النشاط من مقدم 0% حتى 5 سنوات.'
+                });
+              } else {
+                excluded.push('بنك القاهرة (كود 945 — مقدم Zero% صاحب نشاط): أقصى مدة 5 سنوات.');
+              }
+            }
+          }
+
+          if (dpPct >= 45) {
+            const r45I = [11.0, 11.0, 11.1, 11.4, 11.6, 12.1, 12.4, 12.8, 13.1, 13.4][yIdx];
+            const code = isEmp ? 'كود 716' : 'كود 718';
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 45% بتأمين', programCode: code,
+              ratePct: r45I + delta, adminPct: stdAdmin, insuranceRequired: true,
+              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              notes: 'أفضل شريحة قياسية بتأمين في بنك القاهرة.'
+            });
+          } else if (dpPct >= 35) {
+            const r35I = [11.4, 11.3, 11.5, 11.8, 12.1, 12.6, 12.9, 13.3, 13.6, 13.9][yIdx];
+            const code = isEmp ? 'كود 715' : 'كود 947';
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 35% بتأمين', programCode: code,
+              ratePct: r35I + delta, adminPct: stdAdmin, insuranceRequired: true,
+              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              notes: 'شريحة 35% بتأمين (موظف 715 / صاحب عمل 947).'
+            });
+          } else if (dpPct >= 30) {
+            const r30I = [13.0, 13.0, 13.3, 13.6, 14.0, 14.66, 15.0, 15.5, 15.9, 16.3][yIdx];
+            const code = isEmp ? 'كود 714' : 'كود 713';
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 30% بتأمين', programCode: code,
+              ratePct: r30I + delta, adminPct: stdAdmin, insuranceRequired: true,
+              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              notes: 'شريحة 30% القياسية.'
+            });
+          }
+
+          if (dpPct >= 60) {
+            const r60N = [11.0, 11.0, 11.1, 11.4, 11.6, 12.1, 12.4, 12.8, 13.1, 13.4][yIdx];
+            const code = isEmp ? 'كود 930' : 'كود 948';
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 60% بدون تأمين', programCode: code,
+              ratePct: r60N + delta, adminPct: stdAdmin, insuranceRequired: false,
+              badges: [code, 'بدون تأمين', 'حتى 10 سنوات'],
+              notes: 'أفضل فائدة بدون تأمين في بنك القاهرة.'
+            });
+          } else if (dpPct >= 45) {
+            const r45N = [11.6, 11.5, 11.77, 12.0, 12.35, 12.8, 13.1, 13.65, 13.9, 14.2][yIdx];
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 45% بدون تأمين', programCode: 'كود 966',
+              ratePct: r45N + delta, adminPct: stdAdmin, insuranceRequired: false,
+              badges: ['كود 966', 'بدون تأمين', 'حتى 10 سنوات'],
+              notes: 'شريحة 45% بدون تأمين إجباري.'
+            });
+          } else if (dpPct >= 35) {
+            const r35N = [12.2, 12.2, 12.3, 12.7, 13.0, 13.5, 13.9, 14.4, 14.75, 15.0][yIdx];
+            pushOffer({
+              bankCode: 'BDC', bankName: 'بنك القاهرة',
+              programName: 'مقدم 35% بدون تأمين', programCode: 'كود 764',
+              ratePct: r35N + delta, adminPct: stdAdmin, insuranceRequired: false,
+              badges: ['كود 764', 'بدون تأمين', 'حتى 10 سنوات'],
+              notes: 'شريحة 35% بدون تأمين إجباري.'
+            });
+          }
+
+          if (dpPct >= 70) {
+            if (!isEmp) {
+              excluded.push('بنك القاهرة (كود 931 — 70% بدون حظر ومصاريف): مخصص لفئة الموظفين فقط.');
+            } else if (loan > 500000) {
+              excluded.push(`بنك القاهرة (كود 931 — 70% بدون حظر ومصاريف): أقصى مبلغ تمويل 500,000 ج.م (التمويل الحالي ${fmtMoney(loan)}).`);
+            } else {
+              const r931 = [14.30, 14.95, 15.34, 15.80, 16.28, 16.96, 17.44, 17.44, 18.57, 19.01][yIdx];
+              pushOffer({
+                bankCode: 'BDC', bankName: 'بنك القاهرة',
+                programName: 'مقدم 70% بدون حظر وتأمين ومصاريف', programCode: 'كود 931',
+                ratePct: r931 + delta, adminPct: 0, insuranceRequired: false,
+                badges: ['كود 931', 'بدون حظر بيع', 'إدارية 0% وبدون تأمين'],
+                notes: 'أقصى تمويل 500 ألف ج.م — بدون حظر بيع أو تأمين أو مصاريف إدارية.'
+              });
+            }
+          }
+
+          if (isLuxury) {
+            if (dpPct >= 40) {
+              const rLux40I = [11.35, 11.27, 11.47, 11.73, 12.0, 12.45, 12.75, 13.27, 13.5, 13.8][yIdx];
+              const rLux40N = [11.9, 11.8, 12.0, 12.3, 12.6, 13.1, 13.5, 14.0, 14.3, 14.6][yIdx];
+              const luxCode = isEmp ? 'كود 759' : 'كود 757';
+              pushOffer({
+                bankCode: 'BDC', bankName: 'بنك القاهرة',
+                programName: '✨ Luxury / Elite — مقدم 40% بتأمين إجباري', programCode: `${luxCode} / 994`,
+                ratePct: rLux40I + delta, adminPct: stdAdmin, insuranceRequired: true,
+                badges: ['✨ Luxury / Elite', `${luxCode} / 994`, 'بتأمين إجباري'],
+                notes: 'برنامج السيارات الفاخرة والـ Elite بمقدم 40% بتأمين إجباري.'
+              });
+              pushOffer({
+                bankCode: 'BDC', bankName: 'بنك القاهرة',
+                programName: '✨ Luxury — مقدم 40% بدون تأمين', programCode: luxCode,
+                ratePct: rLux40N + delta, adminPct: stdAdmin, insuranceRequired: false,
+                badges: ['✨ Luxury', luxCode, 'بدون تأمين'],
+                notes: 'برنامج السيارات الفاخرة بمقدم 40% بدون تأمين إجباري.'
+              });
+            } else if (dpPct >= 30) {
+              const rLux30I = [11.9, 11.8, 12.0, 12.3, 12.6, 13.1, 13.5, 14.0, 14.3, 14.6][yIdx];
+              pushOffer({
+                bankCode: 'BDC', bankName: 'بنك القاهرة',
+                programName: '✨ Luxury — مقدم 30% تأمين إجباري', programCode: 'كود 791',
+                ratePct: rLux30I + delta, adminPct: stdAdmin, insuranceRequired: true,
+                badges: ['✨ Luxury', 'كود 791', 'بتأمين إجباري'],
+                notes: 'برنامج السيارات الفاخرة بمقدم 30% بتأمين إجباري.'
+              });
+            }
+          }
+        }
+      }
+
+      /* E. AGRICULTURAL BANK OF EGYPT (ABE) */
+      if (inquiryFilter === 'cd') {
+        excluded.push('البنك الزراعي المصري: لا يوجد جدول بضمان شهادة مضاف حاليًا.');
+      } else if (years > 8) {
+        excluded.push(`البنك الزراعي المصري: الحد الأقصى لمدة التقسيط 8 سنوات (المدة الحالية ${years} سنوات).`);
+      } else if (loan > 10000000) {
+        excluded.push(`البنك الزراعي المصري: سقف التمويل الأقصى 10 مليون ج.م (التمويل الحالي ${fmtMoney(loan)}).`);
+      } else {
+        const delta = Number(appConfig.rateDeltas.ABE) || 0;
+        const adminPct = Number(appConfig.adminFees.ABE) || 0;
+
+        if (employment === 'freelancer') {
+          if (dpPct < 40) {
+            excluded.push(`البنك الزراعي المصري (مهن حرة Freelancer): يبدأ من مقدم 40% على الأقل (المقدم الحالي ${dpPct}%).`);
+          } else {
+            const tier = dpPct >= 60 ? 60 : dpPct >= 50 ? 50 : 40;
+            const flRate = getAbeFreelancerRate(tier, years);
+            if (flRate !== null) {
+              pushOffer({
+                bankCode: 'ABE',
+                bankName: 'البنك الزراعي المصري',
+                programName: `مهن حرة بدون إثبات دخل (مقدم ${tier}% — ${years}س)`,
+                programCode: `ABE-FL-${tier}`,
+                ratePct: flRate + delta,
+                adminPct,
+                insuranceRequired: false,
+                badges: ['🔥 Freelancer بدون إثبات دخل', 'إدارية 0% وبدون تأمين', 'كل المحافظات (No Negative Area)'],
+                notes: 'تمويل حتى 10 مليون ج.م للزيرو والمستعمل — بدون استعلام سكن بإيصال خدمات أو رخصة قيادة.'
+              });
+            }
+          }
+        } else if (inquiryFilter === 'no_work') {
+          if (dpPct < 50) {
+            excluded.push('البنك الزراعي المصري (بدون استعلام عمل): يتاح رسميًا من مقدم 50% لو الوظيفة بالبطاقة (أو 20–40% بوظيفة بالبطاقة/ميديكال وإيصال خدمات).');
+          } else {
+            pushOffer({
+              bankCode: 'ABE',
+              bankName: 'البنك الزراعي المصري',
+              programName: `مقدم ${dpPct >= 60 ? '60%' : '50%'} بدون استعلامات وبدون تأمين`,
+              programCode: `ABE-${dpPct >= 60 ? 60 : 50}N`,
+              ratePct: 11.5 + delta,
+              adminPct,
+              insuranceRequired: false,
+              badges: ['إدارية 0% وبدون تأمين', 'بدون استعلام (وظيفة بالبطاقة)', 'زيرو ومستعمل نفس الفائدة'],
+              notes: 'بدون استعلام عمل لو الوظيفة بالبطاقة وبدون استعلام سكن بإيصال/رخصة — كل المحافظات.'
+            });
+          }
+        } else {
+          if (dpPct < 20) {
+            excluded.push('البنك الزراعي المصري: أقل مقدم متاح هو 20% (بشرط أقل تمويل 1.5 مليون ج.م).');
+          } else if (dpPct >= 50) {
+            pushOffer({
+              bankCode: 'ABE',
+              bankName: 'البنك الزراعي المصري',
+              programName: `مقدم ${dpPct >= 60 ? '60%' : '50%'} بدون تأمين وبدون استعلامات`,
+              programCode: `ABE-${dpPct >= 60 ? 60 : 50}`,
+              ratePct: 11.5 + delta,
+              adminPct,
+              insuranceRequired: false,
+              badges: ['مصاريف إدارية 0%', 'بدون تأمين إجباري', 'No Negative Area + وظائف خاصة'],
+              notes: 'موظف وصاحب عمل نفس الفائدة (زيرو ومستعمل) — يقبل قضاة، مستشارين، ضباط جيش، صحافة وإعلام، معاشات وحيازة زراعية.'
+            });
+          } else if (dpPct >= 40) {
+            pushOffer({
+              bankCode: 'ABE',
+              bankName: 'البنك الزراعي المصري',
+              programName: 'مقدم 40% بدون تأمين إجباري',
+              programCode: 'ABE-40',
+              ratePct: 12.5 + delta,
+              adminPct,
+              insuranceRequired: false,
+              badges: ['مصاريف إدارية 0%', 'بدون تأمين إجباري', 'إعفاء سكن بإيصال/رخصة'],
+              notes: 'استعلام عمل فقط (أو بدون استعلام لو الوظيفة بالبطاقة/ميديكال) — زيرو ومستعمل حتى 8 سنوات.'
+            });
+          } else if (dpPct >= 30) {
+            pushOffer({
+              bankCode: 'ABE',
+              bankName: 'البنك الزراعي المصري',
+              programName: 'مقدم 30% بتأمين إجباري',
+              programCode: 'ABE-30',
+              ratePct: 13.5 + delta,
+              adminPct,
+              insuranceRequired: true,
+              badges: ['مصاريف إدارية 0%', 'بتأمين إجباري', 'كل المحافظات + وظائف خاصة'],
+              notes: 'استعلام سكن وعمل (إعفاء سكن بإيصال/رخصة) — موظف وصاحب عمل نفس الفائدة.'
+            });
+          } else {
+            if (loan < 1500000) {
+              excluded.push(`البنك الزراعي المصري (شريحة 20%): يشترط ألا يقل مبلغ التمويل عن 1,500,000 ج.م (التمويل الحالي ${fmtMoney(loan)}).`);
+            } else {
+              pushOffer({
+                bankCode: 'ABE',
+                bankName: 'البنك الزراعي المصري',
+                programName: 'مقدم 20% بتأمين إجباري (تمويل ≥ 1.5 مليون)',
+                programCode: 'ABE-20',
+                ratePct: 14.0 + delta,
+                adminPct,
+                insuranceRequired: true,
+                badges: ['مصاريف إدارية 0%', 'بتأمين إجباري', 'تمويل حتى 10 مليون'],
+                notes: 'متاح من مقدم 20% للتمويل الذي لا يقل عن 1.5 مليون ج.م — كل المحافظات.'
+              });
+            }
+          }
+        }
+      }
+
+      /* F. MANAGER CUSTOM ADDED PROGRAMS */
+      (appConfig.customPrograms || []).forEach((cp, idx) => {
+        if (dpPct >= cp.minDp) {
+          pushOffer({
+            bankCode: 'CUSTOM',
+            bankName: cp.bankName,
+            programName: cp.progName,
+            programCode: `CUSTOM-${idx + 1}`,
+            ratePct: Number(cp.rate) || 0,
+            adminPct: Number(cp.adminPct) || 0,
+            insuranceRequired: false,
+            badges: ['برنامج مضاف من المدير', `مقدم ≥ ${cp.minDp}%`, `إدارية ${cp.adminPct}%`],
+            notes: 'برنامج مخصص مُضاف عبر غرفة إدارة النسب لمدير الفرع.'
+          });
+        } else {
+          excluded.push(`${cp.bankName} (${cp.progName}): يشترط مقدم ${cp.minDp}% على الأقل.`);
+        }
+      });
+
+      eligible.sort((a, b) => a.monthly - b.monthly);
+      return { eligible, excluded };
+    }
+
+    /* -------------------------------------------------------------------------
+       4. UI STATE HANDLERS & SMART RECALCULATION (TAB 1)
+       ------------------------------------------------------------------------- */
+    function getTab1Context() {
+      const carName = (document.getElementById('car-name').value || 'سيارة Arabiat Egypt').trim();
+      const rawPrice = Math.max(0, Number(document.getElementById('car-price').value) || 0);
+      const discount = Math.min(rawPrice, Math.max(0, Number(document.getElementById('car-discount').value) || 0));
+      const netPrice = Math.max(0, rawPrice - discount);
+      const dpPct = Math.min(95, Math.max(0, Number(document.getElementById('dp-slider').value) || 0));
+      const downPayment = Math.round(netPrice * (dpPct / 100));
+      const loan = Math.max(0, netPrice - downPayment);
+      const years = Math.min(10, Math.max(1, Number(document.getElementById('loan-years').value) || 5));
+
+      const insuranceFilter = document.getElementById('filter-insurance').value;
+      const inquiryFilter = document.getElementById('filter-inquiry').value;
+
+      const presetVal = document.getElementById('car-preset').value;
+      const lowerName = carName.toLowerCase();
+      if (!luxuryManualOverride) {
+        const autoLux = lowerName.includes('audi') || lowerName.includes('cupra') || netPrice >= 3000000;
+        document.getElementById('luxury-toggle').checked = autoLux;
+      }
+      const isLuxury = document.getElementById('luxury-toggle').checked;
+
+      const tradeInEnabled = document.getElementById('tradein-toggle').checked;
+      const tradeInVal = tradeInEnabled ? Math.max(0, Number(document.getElementById('tradein-value').value) || 0) : 0;
+      const tradeInLoan = tradeInEnabled ? Math.max(0, Number(document.getElementById('tradein-loan').value) || 0) : 0;
+      const netTradeIn = Math.max(0, tradeInVal - tradeInLoan);
+
+      const insRatePct = Math.max(0, Number(document.getElementById('ins-rate-pct').value) || 0);
+      const giftIns = document.getElementById('gift-ins-toggle').checked;
+      const protectionFee = Math.max(0, Number(document.getElementById('protection-fee').value) || 0);
+      const licenseFee = Math.max(0, Number(document.getElementById('license-fee').value) || 0);
+
+      const matchedAudiModel = findMatchingAudiModel(carName, presetVal);
+
+      return {
+        carName, rawPrice, discount, netPrice, dpPct, downPayment, loan, years,
+        employment: profileState.employment,
+        condition: profileState.condition,
+        fuel: profileState.fuel,
+        insuranceFilter, inquiryFilter, isLuxury,
+        tradeInEnabled, tradeInVal, tradeInLoan, netTradeIn,
+        insRatePct, giftIns, protectionFee, licenseFee,
+        matchedAudiModel
+      };
+    }
+
+    function applyCarPreset() {
+      const val = document.getElementById('car-preset').value;
+      if (!val) return;
+      luxuryManualOverride = false;
+
+      const audiM = appConfig.audiCampaign.models.find(m => m.id === val);
+      if (audiM) {
+        document.getElementById('car-name').value = `${audiM.year} ${audiM.car}`;
+        document.getElementById('car-price').value = audiM.price;
+        document.getElementById('car-discount').value = 0;
+        setProfile('condition', 'new', true);
+        setProfile('fuel', 'gas', true);
+        document.getElementById('luxury-toggle').checked = true;
+        onPriceOrDpChange('price');
+        showToast(`تم تحميل ${audiM.year} ${audiM.car} — مشمول بعرض بنك القاهرة 0%`, '🔥');
+        return;
+      }
+
+      const preset = SHOWROOM_PRESETS[val];
+      if (preset) {
+        document.getElementById('car-name').value = preset.name;
+        document.getElementById('car-price').value = preset.price;
+        document.getElementById('car-discount').value = 0;
+        setProfile('fuel', preset.fuel, true);
+        document.getElementById('luxury-toggle').checked = preset.luxury;
+        onPriceOrDpChange('price');
+      }
+    }
+
+    function onPriceOrDpChange(source) {
+      const rawPrice = Math.max(0, Number(document.getElementById('car-price').value) || 0);
+      const discount = Math.min(rawPrice, Math.max(0, Number(document.getElementById('car-discount').value) || 0));
+      const netPrice = Math.max(0, rawPrice - discount);
+
+      if (source === 'dpAmount') {
+        const dpAmt = Math.min(netPrice, Math.max(0, Number(document.getElementById('dp-amount').value) || 0));
+        const pct = netPrice > 0 ? Math.round((dpAmt / netPrice) * 100) : 0;
+        document.getElementById('dp-slider').value = pct;
+      } else {
+        const pct = Number(document.getElementById('dp-slider').value) || 0;
+        document.getElementById('dp-amount').value = Math.round(netPrice * (pct / 100));
+      }
+      recalculateAll();
+    }
+
+    function setQuickDp(pct) {
+      document.getElementById('dp-slider').value = pct;
+      onPriceOrDpChange('slider');
+    }
+
+    function setYears(y) {
+      document.getElementById('loan-years').value = y;
+      document.getElementById('years-badge').textContent = `${y} ${y === 1 ? 'سنة' : y === 2 ? 'سنتان' : 'سنوات'} (${y * 12} شهرًا)`;
+      document.querySelectorAll('.year-pill').forEach(btn => {
+        const isMatch = Number(btn.dataset.year) === y;
+        btn.className = isMatch
+          ? 'year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700 shadow-sm'
+          : 'year-pill cursor-pointer min-h-[40px] py-2 rounded-xl border text-xs font-bold bg-white border-slate-300 hover:border-blue-500';
+      });
+      recalculateAll();
+    }
+
+    function setProfile(group, val, silent = false) {
+      profileState[group] = val;
+      document.querySelectorAll(`.prof-btn[data-group="${group}"]`).forEach(btn => {
+        const isMatch = btn.dataset.val === val;
+        btn.className = isMatch
+          ? 'prof-btn cursor-pointer min-h-[40px] py-2 px-1.5 rounded-xl border text-xs font-black bg-blue-700 text-white border-blue-700 shadow-sm'
+          : 'prof-btn cursor-pointer min-h-[40px] py-2 px-1.5 rounded-xl border text-xs font-bold bg-white text-slate-700 border-slate-300 hover:border-blue-400';
+      });
+      if (!silent) recalculateAll();
+    }
+
+    function toggleMobileAccordion(key) {
+      if (window.innerWidth >= 768) return;
+      const body = document.getElementById(`acc-body-${key}`);
+      const arrow = document.getElementById(`acc-arrow-${key}`);
+      if (!body || !arrow) return;
+      const willOpen = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !willOpen);
+      arrow.textContent = willOpen ? 'إغلاق ▲' : (key === 'profile' ? 'تعديل ▼' : 'فتح ▼');
+    }
+
+    function scrollToEl(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function onLuxuryManualToggle() {
+      luxuryManualOverride = true;
+      recalculateAll();
+    }
+
+    function toggleTradeInPanel() {
+      const checked = document.getElementById('tradein-toggle').checked;
+      document.getElementById('tradein-panel').classList.toggle('hidden', !checked);
+      recalculateAll();
+    }
+
+    function applyAudiPromoConditions() {
+      document.getElementById('dp-slider').value = appConfig.audiCampaign.minDownPct;
+      onPriceOrDpChange('slider');
+      setYears(3);
+      document.getElementById('filter-insurance').value = 'all';
+      document.getElementById('filter-inquiry').value = 'standard';
+      if (profileState.employment === 'freelancer') setProfile('employment', 'employee', true);
+      recalculateAll();
+      showToast('تم تفعيل شروط عرض Audi × بنك القاهرة (مقدم 50% — 3 سنوات 0%)', '⚡');
+    }
+
+    function recalculateAll() {
+      const ctx = getTab1Context();
+
+      document.getElementById('dp-pct-badge').textContent = `${ctx.dpPct}%`;
+      document.getElementById('loan-amount-display').textContent = fmtMoney(ctx.loan);
+
+      if (ctx.tradeInEnabled) {
+        const tiBox = document.getElementById('tradein-net-summary');
+        if (ctx.tradeInLoan > ctx.tradeInVal) {
+          tiBox.textContent = '⚠️ قيمة القرض القائم أكبر من تقييم السيارة — صافي الاستبدال = 0 ج.م';
+          tiBox.className = 'text-xs font-extrabold text-rose-800 bg-rose-50 rounded-lg px-2.5 py-1.5 border border-rose-200';
+        } else {
+          tiBox.textContent = `صافي قيمة الاستبدال المخصومة من كاش الاستلام: ${fmtMoney(ctx.netTradeIn)}`;
+          tiBox.className = 'text-xs font-extrabold text-emerald-900 bg-white/80 rounded-lg px-2.5 py-1.5 border border-emerald-200';
+        }
+      }
+
+      document.getElementById('print-date-label').textContent = `التاريخ: ${new Date().toLocaleDateString('ar-EG')}`;
+      document.getElementById('print-car-label').textContent = `${ctx.carName} — ${fmtMoney(ctx.netPrice)}`;
+
+      document.getElementById('summary-car-title').textContent = ctx.carName;
+      const empLabel = ctx.employment === 'employee' ? 'موظف' : ctx.employment === 'self' ? 'صاحب عمل' : 'مهن حرة (بدون إثبات)';
+      const condLabel = ctx.condition === 'new' ? 'زيرو' : 'مستعمل';
+      const fuelLabel = ctx.fuel === 'ev' ? 'كهرباء ⚡' : 'بنزين';
+      document.getElementById('summary-profile-subtitle').textContent =
+        `${empLabel} • ${condLabel} (${fuelLabel}) • المدة: ${ctx.years} سنوات (${ctx.years * 12} شهرًا)${ctx.isLuxury ? ' • ✨ Luxury' : ''}`;
+
+      const mobProf = document.getElementById('mobile-profile-summary');
+      if (mobProf) {
+        mobProf.textContent = `${empLabel} • ${condLabel} • ${fuelLabel}${ctx.isLuxury ? ' • ✨ Luxury' : ''}`;
+      }
+      const mobUpf = document.getElementById('mobile-upfront-summary');
+      if (mobUpf) {
+        const insTag = ctx.giftIns ? '🎁 تأمين هدية' : `تأمين ${ctx.insRatePct}%`;
+        const tiTag = ctx.netTradeIn > 0 ? `استبدال ${fmtMoney(ctx.netTradeIn)}` : 'بدون استبدال';
+        mobUpf.textContent = `${insTag} • ${tiTag}`;
+      }
+
+      document.getElementById('kpi-net-price').textContent = fmtMoney(ctx.netPrice);
+      document.getElementById('kpi-down-payment').textContent = `${fmtMoney(ctx.downPayment)} (${ctx.dpPct}%)`;
+      document.getElementById('kpi-loan-amount').textContent = fmtMoney(ctx.loan);
+
+      const { eligible, excluded } = evaluateAllOffers(ctx);
+
+      const bankFilter = document.getElementById('bank-filter-select').value;
+      const displayed = bankFilter === 'all' ? eligible : eligible.filter(o => o.bankCode === bankFilter);
+      latestEligibleOffers = displayed;
+
+      document.getElementById('eligible-count-badge').textContent = displayed.length;
+      document.getElementById('excluded-count-badge').textContent = excluded.length;
+
+      const mobCount = document.getElementById('mob-bar-count');
+      const mobMonthly = document.getElementById('mob-bar-monthly');
+      const mobBank = document.getElementById('mob-bar-bank');
+      if (mobCount) mobCount.textContent = `${displayed.length} عروض`;
+
+      if (displayed.length > 0) {
+        document.getElementById('kpi-best-monthly').textContent = `${fmtMoney(displayed[0].monthly)} / شهر`;
+        if (mobMonthly) mobMonthly.textContent = `${fmtMoney(displayed[0].monthly)} / شهر`;
+        if (mobBank) mobBank.textContent = `${displayed[0].bankName} (${fmtPct(displayed[0].flatRatePct)})`;
+      } else {
+        document.getElementById('kpi-best-monthly').textContent = 'لا يوجد برنامج مطابق';
+        if (mobMonthly) mobMonthly.textContent = 'لا يوجد عرض مطابق';
+        if (mobBank) mobBank.textContent = 'عدّل المقدم أو المدة';
+      }
+
+      const hintEl = document.getElementById('audi-promo-hint');
+      const promoActiveInList = eligible.some(o => o.isAudiPromo);
+      if (ctx.matchedAudiModel && !promoActiveInList && ctx.condition === 'new') {
+        const m = ctx.matchedAudiModel;
+        document.getElementById('audi-promo-hint-text').textContent =
+          `طراز ${m.year} ${m.car} مشمول بعرض بنك القاهرة الحصري: مقدم 50% (${fmtMoney(ctx.netPrice * 0.5)}) — 0% فوائد على 3 سنوات، 3.70% على 4 سنوات، أو 5% على 5 سنوات!`;
+        hintEl.classList.remove('hidden');
+      } else {
+        hintEl.classList.add('hidden');
+      }
+
+      renderUpsellTip(ctx, eligible);
+      renderOfferCards(displayed, ctx);
+
+      const exList = document.getElementById('excluded-list');
+      if (excluded.length === 0) {
+        exList.innerHTML = '<li class="text-emerald-700 font-bold">✅ جميع البنوك والضوابط مؤهلة للبيانات المدخلة.</li>';
+      } else {
+        exList.innerHTML = excluded.map(msg => `<li class="flex items-start gap-1.5"><span class="text-rose-500 font-black">•</span><span>${msg}</span></li>`).join('');
+      }
+    }
+
+    function renderUpsellTip(ctx, currentEligible) {
+      const banner = document.getElementById('upsell-tip-banner');
+      if (currentEligible.length === 0 || ctx.dpPct >= 60) {
+        banner.classList.add('hidden');
+        return;
+      }
+      const nextTierDp = ctx.dpPct < 30 ? 30 : ctx.dpPct < 35 ? 35 : ctx.dpPct < 40 ? 40 : ctx.dpPct < 45 ? 45 : ctx.dpPct < 50 ? 50 : 60;
+      const diffPct = nextTierDp - ctx.dpPct;
+      if (diffPct <= 0 || diffPct > 10) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const nextDown = Math.round(ctx.netPrice * (nextTierDp / 100));
+      const nextCtx = { ...ctx, dpPct: nextTierDp, downPayment: nextDown, loan: Math.max(0, ctx.netPrice - nextDown) };
+      const { eligible: nextOffers } = evaluateAllOffers(nextCtx);
+
+      if (nextOffers.length > 0 && nextOffers[0].ratePct < currentEligible[0].ratePct) {
+        const extraDp = nextDown - ctx.downPayment;
+        const monthlySave = Math.round(currentEligible[0].monthly - nextOffers[0].monthly);
+        const interestSave = Math.round(currentEligible[0].totalInterest - nextOffers[0].totalInterest);
+        document.getElementById('upsell-tip-text').innerHTML =
+          `بزيادة المقدم <strong>${fmtMoney(extraDp)}</strong> فقط (إلى <strong>${nextTierDp}%</strong>)، ينزل أفضل قسط في <strong>${nextOffers[0].bankName}</strong> بمقدار <strong>${fmtMoney(monthlySave)}/شهر</strong> ويوفر العميل <strong>${fmtMoney(interestSave)}</strong> من إجمالي الفوائد!`;
+        document.getElementById('upsell-apply-btn').onclick = () => setQuickDp(nextTierDp);
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function renderOfferCards(offers, ctx) {
+      const container = document.getElementById('offers-container');
+      if (offers.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <h4 class="text-sm font-black text-slate-800">لا توجد برامج بنكية مطابقة تمامًا للفلتر الحالي</h4>
+            <p class="text-xs text-slate-500">جرّب تعديل نسبة المقدم، مدة التقسيط، أو راجع قسم "لماذا تم استبعاد بعض البرامج؟" بالأسفل لمعرفة الشرط المانع بدقة.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = offers.map((o, idx) => {
+        const isBest = idx === 0;
+        const isPromo = Boolean(o.isAudiPromo);
+        const borderClass = isPromo
+          ? 'border-2 border-rose-500 ring-2 ring-rose-100 bg-gradient-to-b from-rose-50/40 to-white'
+          : isBest
+            ? 'border-2 border-emerald-500 ring-2 ring-emerald-100 bg-white'
+            : 'border border-slate-200 bg-white';
+
+        const headerBadge = isPromo
+          ? '<span class="text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">🔥 عرض Audi الحصري</span>'
+          : isBest
+            ? '<span class="text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">⭐ أقل قسط شهري</span>'
+            : `<span class="text-[10px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">#${idx + 1}</span>`;
+
+        const surplusHtml = o.tradeInSurplus > 0
+          ? `<div class="mt-1.5 text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">💰 فائض استبدال متاح لتقليل التمويل: ${fmtMoney(o.tradeInSurplus)}</div>`
+          : '';
+
+        return `
+          <article class="rounded-2xl shadow-sm p-4 flex flex-col justify-between space-y-3 print-card ${borderClass}">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    ${headerBadge}
+                    <span class="text-[10px] font-black bg-blue-50 text-blue-800 border border-blue-200 px-2 py-0.5 rounded-full">${o.programCode}</span>
+                  </div>
+                  <h4 class="text-sm font-black text-slate-900 mt-1.5">${o.bankName}</h4>
+                  <p class="text-xs font-bold text-slate-600">${o.programName}</p>
+                </div>
+                <div class="text-left shrink-0">
+                  <div class="text-[10px] font-bold text-slate-500">الفائدة المقطوعة</div>
+                  <div class="text-lg font-black ${o.flatRatePct === 0 ? 'text-emerald-600' : 'text-blue-800'}">${fmtPct(o.flatRatePct)}</div>
+                  <div class="text-[10px] text-slate-400 font-semibold">≈ ${fmtPct(o.equivReducingApr, 1)} متناقصة</div>
+                </div>
+              </div>
+
+              <div class="rounded-xl p-3 ${isPromo ? 'bg-slate-900 text-white' : 'bg-slate-50 border border-slate-200'}">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[11px] font-bold ${isPromo ? 'text-slate-300' : 'text-slate-500'}">القسط الشهري (${o.months} شهرًا)</div>
+                    <div class="text-xl sm:text-2xl font-black ${isPromo ? 'text-amber-300' : 'text-slate-900'} mt-0.5">${fmtMoney(o.monthly)}</div>
+                  </div>
+                  <div class="text-left">
+                    <div class="text-[10px] font-bold ${isPromo ? 'text-slate-300' : 'text-slate-500'}">الحد الأدنى للدخل (DBR 50%)</div>
+                    <div class="text-xs font-extrabold ${isPromo ? 'text-emerald-300' : 'text-slate-800'} mt-0.5">${fmtMoney(o.minIncomeDBR)} / شهر</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 text-xs sm:text-[11px] pt-1">
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <span class="text-slate-500 font-semibold">إجمالي الفوائد:</span>
+                  <span class="font-extrabold text-slate-800">${fmtMoney(o.totalInterest)}</span>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <span class="text-slate-500 font-semibold">مصاريف إدارية (${o.adminPct}%):</span>
+                  <span class="font-extrabold ${o.adminFee === 0 ? 'text-emerald-700' : 'text-slate-800'}">${o.adminFee === 0 ? '0 ج.م (مجانًا)' : fmtMoney(o.adminFee)}</span>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <span class="text-slate-500 font-semibold">التأمين (سنة 1):</span>
+                  <span class="font-extrabold ${o.insFee === 0 ? 'text-emerald-700' : 'text-slate-800'}">${o.insFee === 0 ? (o.insuranceRequired && ctx.giftIns ? '0 ج.م (هدية)' : 'بدون إجباري') : fmtMoney(o.insFee)}</span>
+                </div>
+                <div class="flex justify-between gap-2 border-b border-slate-100 pb-1">
+                  <span class="text-slate-500 font-semibold">صافي كاش الاستلام:</span>
+                  <span class="font-black text-blue-900">${fmtMoney(o.netCashOut)}</span>
+                </div>
+              </div>
+              ${surplusHtml}
+
+              <div class="flex flex-wrap gap-1 pt-1">
+                ${(o.badges || []).map(b => `<span class="text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">${b}</span>`).join('')}
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">${o.notes || ''}</p>
+            </div>
+
+            <div class="no-print pt-2 border-t border-slate-100 grid grid-cols-2 gap-2">
+              <button type="button" onclick="copySingleOfferWhatsApp(${idx})" class="cursor-pointer min-h-[40px] py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold transition flex items-center justify-center gap-1">
+                <span>📋</span> نسخ العرض
+              </button>
+              <button type="button" onclick="sendSingleOfferWhatsApp(${idx})" class="cursor-pointer min-h-[40px] py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition flex items-center justify-center gap-1 shadow-sm">
+                <span>💬</span> واتساب مباشر
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function toggleExcludedDrawer() {
+      const body = document.getElementById('excluded-drawer-body');
+      const arrow = document.getElementById('excluded-arrow');
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      arrow.textContent = isHidden ? '▲' : '▼';
+    }
+
+    /* -------------------------------------------------------------------------
+       5. TAB 2: DEDICATED AUDI × BANQUE DU CAIRE CAMPAIGN PORTAL
+       ------------------------------------------------------------------------- */
+    function selectAudiModel(id) {
+      selectedAudiModelId = id;
+      renderAudiPortal();
+    }
+
+    function getSelectedAudiModel() {
+      const activeModels = appConfig.audiCampaign.models.filter(m => m.active);
+      return activeModels.find(m => m.id === selectedAudiModelId) || activeModels[0] || DEFAULT_CONFIG.audiCampaign.models[0];
+    }
+
+    function renderAudiPortal() {
+      const camp = appConfig.audiCampaign;
+      document.getElementById('audi-rule-admin').textContent = `${camp.adminPct}% من القرض`;
+      document.getElementById('audi-rule-ins').textContent = `${camp.insurancePct}% من السعر + ${camp.insuranceFixed} ج.م`;
+
+      const activeModels = camp.models.filter(m => m.active);
+      const selected = getSelectedAudiModel();
+      selectedAudiModelId = selected.id;
+
+      document.getElementById('audi-models-grid').innerHTML = activeModels.map(m => {
+        const isSel = m.id === selected.id;
+        const loan50 = Math.round(m.price * 0.5);
+        const m3y = Math.round((loan50 + loan50 * (camp.rates[3] / 100) * 3) / 36);
+        return `
+          <button type="button" onclick="selectAudiModel('${m.id}')" class="cursor-pointer text-right rounded-2xl p-3.5 transition border-2 ${isSel ? 'bg-slate-900 text-white border-rose-500 shadow-lg' : 'bg-white text-slate-900 border-slate-200 hover:border-rose-300'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-black px-2 py-0.5 rounded-full ${isSel ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700'}">موديل ${m.year}</span>
+              <span class="text-[11px] font-bold ${isSel ? 'text-emerald-300' : 'text-emerald-700'}">3 سنوات ${camp.rates[3]}%</span>
+            </div>
+            <div class="text-base font-black mt-2">${m.car}</div>
+            <div class="flex items-center justify-between mt-2 pt-2 border-t ${isSel ? 'border-slate-700' : 'border-slate-100'} text-xs">
+              <div>
+                <div class="${isSel ? 'text-slate-400' : 'text-slate-500'} text-[10px]">السعر الرسمي</div>
+                <div class="font-black">${fmtMoney(m.price)}</div>
+              </div>
+              <div class="text-left">
+                <div class="${isSel ? 'text-slate-400' : 'text-slate-500'} text-[10px]">قسط 3 سنوات (50%)</div>
+                <div class="font-black ${isSel ? 'text-amber-300' : 'text-rose-700'}">${fmtMoney(m3y)}</div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('audi-selected-title').textContent = `${selected.year} ${selected.car} (${fmtMoney(selected.price)})`;
+
+      const dpInputEl = document.getElementById('audi-dp-pct');
+      let dpPct = Number(dpInputEl.value) || camp.minDownPct;
+      if (dpPct < camp.minDownPct) dpPct = camp.minDownPct;
+      if (dpPct > 90) dpPct = 90;
+
+      const dpAmount = Math.round(selected.price * (dpPct / 100));
+      const loanAmount = Math.max(0, selected.price - dpAmount);
+      const adminFee = Math.round(loanAmount * (camp.adminPct / 100));
+      const insuranceFee = Math.round(selected.price * (camp.insurancePct / 100) + camp.insuranceFixed);
+      const protFee = Math.max(0, Number(document.getElementById('audi-protection').value) || 0);
+      const licFee = Math.max(0, Number(document.getElementById('audi-license').value) || 0);
+
+      const tiVal = Math.max(0, Number(document.getElementById('audi-tradein-val').value) || 0);
+      const tiLoan = Math.max(0, Number(document.getElementById('audi-tradein-loan').value) || 0);
+      const netTradeIn = Math.max(0, tiVal - tiLoan);
+
+      const grossUpfront = dpAmount + adminFee + insuranceFee + protFee + licFee;
+      const netCashOut = Math.max(0, grossUpfront - netTradeIn);
+      const surplus = Math.max(0, netTradeIn - grossUpfront);
+
+      document.getElementById('audi-upfront-strip').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h3 class="text-sm font-black text-slate-900">📋 ملخص التعاقد وكاش الاستلام — ${selected.year} ${selected.car}</h3>
+          <span class="text-xs font-extrabold text-rose-700 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full">مقدم ${dpPct}% • قرض ${fmtMoney(loanAmount)}</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-bold">المقدم (${dpPct}%)</div>
+            <div class="text-sm font-black text-slate-900 mt-0.5">${fmtMoney(dpAmount)}</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-bold">إدارية (${camp.adminPct}% من القرض)</div>
+            <div class="text-sm font-black text-slate-900 mt-0.5">${fmtMoney(adminFee)}</div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+            <div class="text-[11px] text-slate-500 font-bold">تأمين (${camp.insurancePct}% + ${camp.insuranceFixed})</div>
+            <div class="text-sm font-black text-slate-900 mt-0.5">${fmtMoney(insuranceFee)}</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-2.5 border border-emerald-200">
+            <div class="text-[11px] text-emerald-700 font-bold">خصم استبدال (Trade-in)</div>
+            <div class="text-sm font-black text-emerald-900 mt-0.5">${netTradeIn > 0 ? '- ' + fmtMoney(netTradeIn) : '0 ج.م'}</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-blue-900 text-white rounded-xl p-2.5">
+            <div class="text-[11px] text-blue-200 font-bold">صافي الكاش عند الاستلام</div>
+            <div class="text-sm sm:text-base font-black text-amber-300 mt-0.5">${fmtMoney(netCashOut)}</div>
+            ${surplus > 0 ? `<div class="text-[10px] text-emerald-300 font-bold mt-0.5">فائض: ${fmtMoney(surplus)}</div>` : ''}
+          </div>
+        </div>
+      `;
+
+      const tenors = [
+        { y: 3, rate: camp.rates[3], label: '3 سنوات (36 شهرًا)', tag: '🔥 بدون فوائد (الأكثر طلبًا)' },
+        { y: 4, rate: camp.rates[4], label: '4 سنوات (48 شهرًا)', tag: '⭐ فائدة مخفضة جدًا' },
+        { y: 5, rate: camp.rates[5], label: '5 سنوات (60 شهرًا)', tag: '📉 أقل قسط شهري' }
+      ];
+
+      document.getElementById('audi-tenors-grid').innerHTML = tenors.map(t => {
+        const calc = calcFlatLoan(loanAmount, t.rate, t.y);
+        const cardStyle = t.y === 3
+          ? 'border-2 border-emerald-500 bg-gradient-to-b from-emerald-50/50 to-white shadow-md'
+          : 'border border-slate-200 bg-white shadow-sm';
+        return `
+          <div class="rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4 print-card ${cardStyle}">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-black px-2.5 py-1 rounded-full ${t.y === 3 ? 'bg-emerald-600 text-white' : 'bg-slate-900 text-white'}">${t.label}</span>
+                <span class="text-[11px] font-extrabold text-slate-600">${t.tag}</span>
+              </div>
+
+              <div class="flex items-baseline justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <div class="text-[11px] font-bold text-slate-500">القسط الشهري</div>
+                  <div class="text-2xl sm:text-3xl font-black text-slate-900 mt-0.5">${fmtMoney(calc.monthly)}</div>
+                </div>
+                <div class="text-left">
+                  <div class="text-[11px] font-bold text-slate-500">الفائدة السنوية</div>
+                  <div class="text-xl font-black ${t.rate === 0 ? 'text-emerald-600' : 'text-rose-700'}">${fmtPct(t.rate)}</div>
+                  <div class="text-[10px] text-slate-400">≈ ${fmtPct(calc.equivReducingApr, 1)} متناقصة</div>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-bold">مبلغ القرض:</span>
+                  <span class="font-extrabold text-slate-900">${fmtMoney(loanAmount)}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-bold">إجمالي الفوائد (${t.y} سنوات):</span>
+                  <span class="font-extrabold ${calc.totalInterest === 0 ? 'text-emerald-700' : 'text-slate-900'}">${calc.totalInterest === 0 ? '0 ج.م (بدون فوائد)' : fmtMoney(calc.totalInterest)}</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-500 font-bold">إجمالي الأقساط:</span>
+                  <span class="font-extrabold text-slate-900">${fmtMoney(calc.totalRepayable)}</span>
+                </div>
+                <div class="flex justify-between bg-slate-50 rounded-lg px-2.5 py-1.5 border border-slate-200">
+                  <span class="text-slate-600 font-bold">الحد الأدنى للدخل (DBR 50%):</span>
+                  <span class="font-black text-blue-900">${fmtMoney(calc.minIncomeDBR)} / شهر</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print grid grid-cols-2 gap-2">
+              <button type="button" onclick="copyAudiSingleTenorWhatsApp(${t.y})" class="cursor-pointer min-h-[40px] py-2 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-extrabold transition">
+                📋 نسخ الـ ${t.y} سنوات
+              </button>
+              <button type="button" onclick="sendAudiSingleTenorWhatsApp(${t.y})" class="cursor-pointer min-h-[40px] py-2 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition shadow-sm">
+                💬 واتساب مباشر
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function sendAudiToMainComparator() {
+      const m = getSelectedAudiModel();
+      document.getElementById('car-preset').value = m.id;
+      applyCarPreset();
+      document.getElementById('dp-slider').value = Math.max(50, Number(document.getElementById('audi-dp-pct').value) || 50);
+      onPriceOrDpChange('slider');
+      setYears(3);
+      switchTab(1);
+    }
+
+    /* -------------------------------------------------------------------------
+       6. TAB 3: FREE 3-SCENARIO COMPARATOR (FLAT / REDUCING PMT / 0% / CASH)
+       ------------------------------------------------------------------------- */
+    function applyFreePreset(type) {
+      if (type === 'zero3y') {
+        freeScenarios = [
+          { title: 'عرض 3 سنوات 0% (مقدم 50%)', mode: 'zero', dpPct: 50, years: 3, rate: 0, adminPct: 2.5, insPct: 1.8, giftIns: false },
+          { title: 'عرض 4 سنوات 3.7% (مقدم 50%)', mode: 'flat', dpPct: 50, years: 4, rate: 3.7, adminPct: 2.5, insPct: 1.8, giftIns: false },
+          { title: 'عرض 5 سنوات 5.0% (مقدم 50%)', mode: 'flat', dpPct: 50, years: 5, rate: 5.0, adminPct: 2.5, insPct: 1.8, giftIns: false }
+        ];
+      } else {
+        freeScenarios = [
+          { title: 'تمويل مقطوع (Flat 12.5%)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 2.5, giftIns: false },
+          { title: 'تمويل متناقص (PMT 24%)', mode: 'reducing', dpPct: 40, years: 5, rate: 24.0, adminPct: 2.0, insPct: 2.5, giftIns: false },
+          { title: 'الشراء النقدي (كاش)', mode: 'cash', dpPct: 100, years: 1, rate: 0, adminPct: 0, insPct: 2.5, giftIns: false }
+        ];
+      }
+      renderFreeComparator();
+      showToast('تم تحميل القالب المقترح للمقارنة الحرة', '⚖️');
+    }
+
+    function updateFreeScenarioField(idx, field, value) {
+      if (field === 'mode') {
+        freeScenarios[idx].mode = value;
+        if (value === 'zero') freeScenarios[idx].rate = 0;
+        if (value === 'cash') {
+          freeScenarios[idx].dpPct = 100;
+          freeScenarios[idx].rate = 0;
+          freeScenarios[idx].adminPct = 0;
+        }
+      } else if (field === 'giftIns') {
+        freeScenarios[idx].giftIns = Boolean(value);
+      } else if (field === 'title') {
+        freeScenarios[idx].title = value;
+      } else {
+        freeScenarios[idx][field] = Number(value) || 0;
+      }
+      renderFreeComparator();
+    }
+
+    function calcFreeScenarioMetrics(s, price, tradeIn) {
+      const dpPct = s.mode === 'cash' ? 100 : Math.min(99, Math.max(0, s.dpPct));
+      const dp = Math.round(price * (dpPct / 100));
+      const loan = Math.max(0, price - dp);
+      const years = Math.max(1, s.years);
+      const months = years * 12;
+      const adminFee = Math.round(loan * ((s.adminPct || 0) / 100));
+      const insFee = s.giftIns ? 0 : Math.round(price * ((s.insPct || 0) / 100));
+      const grossUpfront = dp + adminFee + insFee;
+      const netCashOut = Math.max(0, grossUpfront - tradeIn);
+
+      let monthly = 0, totalInterest = 0, totalRepayable = 0, equivLabel = '—';
+      if (s.mode === 'cash') {
+        monthly = 0; totalInterest = 0; totalRepayable = 0; equivLabel = 'شراء نقدي كامل';
+      } else if (s.mode === 'reducing') {
+        monthly = calcPMT(loan, (s.rate || 0) / 100, months);
+        totalRepayable = monthly * months;
+        totalInterest = Math.max(0, totalRepayable - loan);
+        const eqFlat = loan > 0 ? ((totalInterest / loan) / years) * 100 : 0;
+        equivLabel = `≈ ${fmtPct(eqFlat, 2)} مقطوعة`;
+      } else {
+        const flat = calcFlatLoan(loan, s.mode === 'zero' ? 0 : s.rate, years);
+        monthly = flat.monthly;
+        totalInterest = flat.totalInterest;
+        totalRepayable = flat.totalRepayable;
+        equivLabel = s.mode === 'zero' ? '0% بدون فوائد' : `≈ ${fmtPct(flat.equivReducingApr, 1)} متناقصة`;
+      }
+      return { dpPct, dp, loan, years, months, adminFee, insFee, netCashOut, monthly, totalInterest, totalRepayable, dbr: monthly * 2, equivLabel };
+    }
+
+    function renderFreeComparator() {
+      const price = Math.max(0, Number(document.getElementById('free-car-price').value) || 0);
+      const tradeIn = Math.max(0, Number(document.getElementById('free-tradein').value) || 0);
+
+      document.getElementById('free-scenarios-grid').innerHTML = freeScenarios.map((s, idx) => {
+        const m = calcFreeScenarioMetrics(s, price, tradeIn);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3 print-card">
+            <input type="text" value="${s.title}" onchange="updateFreeScenarioField(${idx}, 'title', this.value)" class="w-full text-sm font-black text-slate-900 border-b border-slate-200 pb-1.5 outline-none focus:border-blue-600" />
+
+            <div class="grid grid-cols-2 gap-2 text-xs no-print">
+              <div class="col-span-2">
+                <label class="block text-[10px] font-bold text-slate-500">نوع الحساب</label>
+                <select onchange="updateFreeScenarioField(${idx}, 'mode', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold">
+                  <option value="flat" ${s.mode === 'flat' ? 'selected' : ''}>فائدة مقطوعة (Flat Rate)</option>
+                  <option value="reducing" ${s.mode === 'reducing' ? 'selected' : ''}>فائدة متناقصة (PMT)</option>
+                  <option value="zero" ${s.mode === 'zero' ? 'selected' : ''}>عرض بدون فوائد (0%)</option>
+                  <option value="cash" ${s.mode === 'cash' ? 'selected' : ''}>شراء كاش (نقدي)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500">المقدم %</label>
+                <input type="number" inputmode="numeric" min="0" max="100" value="${m.dpPct}" ${s.mode === 'cash' ? 'disabled' : ''} onchange="updateFreeScenarioField(${idx}, 'dpPct', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500">المدة (سنوات)</label>
+                <input type="number" inputmode="numeric" min="1" max="10" value="${s.years}" ${s.mode === 'cash' ? 'disabled' : ''} onchange="updateFreeScenarioField(${idx}, 'years', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500">الفائدة السنوية %</label>
+                <input type="number" inputmode="decimal" step="0.1" min="0" max="60" value="${s.mode === 'zero' || s.mode === 'cash' ? 0 : s.rate}" ${s.mode === 'zero' || s.mode === 'cash' ? 'disabled' : ''} onchange="updateFreeScenarioField(${idx}, 'rate', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500">مصاريف إدارية %</label>
+                <input type="number" inputmode="decimal" step="0.1" min="0" max="10" value="${s.adminPct}" ${s.mode === 'cash' ? 'disabled' : ''} onchange="updateFreeScenarioField(${idx}, 'adminPct', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-500">تأمين السنة الأولى %</label>
+                <input type="number" inputmode="decimal" step="0.1" min="0" max="10" value="${s.insPct}" onchange="updateFreeScenarioField(${idx}, 'insPct', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
+              </div>
+              <label class="flex items-center gap-1.5 pt-3 text-[11px] font-bold text-emerald-800 cursor-pointer">
+                <input type="checkbox" ${s.giftIns ? 'checked' : ''} onchange="updateFreeScenarioField(${idx}, 'giftIns', this.checked)" class="w-4 h-4 accent-emerald-600" />
+                <span>🎁 تأمين هدية</span>
+              </label>
+            </div>
+
+            <div class="rounded-xl p-3 bg-slate-900 text-white">
+              <div class="text-[11px] text-slate-300 font-bold">${s.mode === 'cash' ? 'إجمالي الدفع النقدي' : `القسط الشهري (${m.months} شهرًا)`}</div>
+              <div class="text-2xl font-black text-amber-300 mt-0.5">${s.mode === 'cash' ? fmtMoney(m.netCashOut) : fmtMoney(m.monthly)}</div>
+              <div class="text-[11px] text-emerald-300 font-bold mt-0.5">${m.equivLabel}</div>
+            </div>
+
+            <div class="space-y-1.5 text-xs pt-1">
+              <div class="flex justify-between border-b border-slate-100 pb-1">
+                <span class="text-slate-500 font-semibold">المقدم (${m.dpPct}%):</span>
+                <span class="font-extrabold text-slate-800">${fmtMoney(m.dp)}</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-100 pb-1">
+                <span class="text-slate-500 font-semibold">مبلغ التمويل:</span>
+                <span class="font-extrabold text-slate-800">${fmtMoney(m.loan)}</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-100 pb-1">
+                <span class="text-slate-500 font-semibold">إجمالي الفوائد:</span>
+                <span class="font-extrabold text-slate-800">${fmtMoney(m.totalInterest)}</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-100 pb-1">
+                <span class="text-slate-500 font-semibold">إدارية + تأمين:</span>
+                <span class="font-extrabold text-slate-800">${fmtMoney(m.adminFee + m.insFee)}</span>
+              </div>
+              <div class="flex justify-between border-b border-slate-100 pb-1">
+                <span class="text-slate-500 font-semibold">صافي كاش الاستلام:</span>
+                <span class="font-black text-blue-900">${fmtMoney(m.netCashOut)}</span>
+              </div>
+              ${s.mode !== 'cash' ? `
+              <div class="flex justify-between bg-slate-50 rounded-lg px-2 py-1 border border-slate-200">
+                <span class="text-slate-600 font-bold">الحد الأدنى للدخل (DBR 50%):</span>
+                <span class="font-black text-blue-900">${fmtMoney(m.dbr)} / شهر</span>
+              </div>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* -------------------------------------------------------------------------
+       7. TAB 4: MANAGER RATE STUDIO (EDIT RATES, AUDI CAMPAIGN, JSON IO)
+       ------------------------------------------------------------------------- */
+    function renderManagerStudio() {
+      document.getElementById('mgr-last-updated').value = appConfig.lastUpdated;
+      document.getElementById('mgr-admin-saib').value = appConfig.adminFees.SAIB;
+      document.getElementById('mgr-admin-adib').value = appConfig.adminFees.ADIB;
+      document.getElementById('mgr-admin-bdc').value = appConfig.adminFees.BDC;
+      document.getElementById('mgr-admin-abe').value = appConfig.adminFees.ABE;
+
+      document.getElementById('mgr-delta-saib').value = appConfig.rateDeltas.SAIB;
+      document.getElementById('mgr-delta-adib').value = appConfig.rateDeltas.ADIB;
+      document.getElementById('mgr-delta-bdc').value = appConfig.rateDeltas.BDC;
+      document.getElementById('mgr-delta-abe').value = appConfig.rateDeltas.ABE;
+
+      const camp = appConfig.audiCampaign;
+      document.getElementById('mgr-audi-r3').value = camp.rates[3];
+      document.getElementById('mgr-audi-r4').value = camp.rates[4];
+      document.getElementById('mgr-audi-r5').value = camp.rates[5];
+      document.getElementById('mgr-audi-admin').value = camp.adminPct;
+      document.getElementById('mgr-audi-inspct').value = camp.insurancePct;
+      document.getElementById('mgr-audi-insfix').value = camp.insuranceFixed;
+
+      document.getElementById('mgr-audi-table-body').innerHTML = camp.models.map((m, idx) => `
+        <tr>
+          <td class="p-2 font-bold">${m.year}</td>
+          <td class="p-2 font-extrabold text-slate-900">${m.car}</td>
+          <td class="p-2">
+            <input type="number" inputmode="numeric" step="50000" value="${m.price}" onchange="updateAudiModelPrice(${idx}, this.value)" class="w-32 rounded-lg border border-slate-300 px-2 py-1 text-xs font-black" />
+          </td>
+          <td class="p-2">
+            <button type="button" onclick="toggleAudiModelActive(${idx})" class="cursor-pointer px-2 py-0.5 rounded-full text-[11px] font-black ${m.active ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+              ${m.active ? 'نشط' : 'موقوف'}
+            </button>
+          </td>
+          <td class="p-2 text-center">
+            <button type="button" onclick="deleteAudiModel(${idx})" class="cursor-pointer text-rose-600 hover:text-rose-800 font-black">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+
+      const cpList = document.getElementById('custom-programs-list');
+      if (!appConfig.customPrograms.length) {
+        cpList.innerHTML = '<div class="text-xs text-slate-400 font-semibold">لا توجد برامج مخصصة مضافة حاليًا.</div>';
+      } else {
+        cpList.innerHTML = appConfig.customPrograms.map((cp, idx) => `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+            <div class="font-bold text-slate-800">
+              <span class="font-black text-blue-800">${cp.bankName}</span> — ${cp.progName} (مقدم ≥ ${cp.minDp}% | فائدة ${cp.rate}% | إدارية ${cp.adminPct}%)
+            </div>
+            <button type="button" onclick="deleteCustomProgram(${idx})" class="cursor-pointer text-rose-600 font-black hover:underline">حذف</button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function saveManagerGeneralSettings() {
+      appConfig.lastUpdated = document.getElementById('mgr-last-updated').value.trim() || new Date().toISOString().slice(0, 10);
+      appConfig.adminFees.SAIB = Math.max(0, Number(document.getElementById('mgr-admin-saib').value) || 0);
+      appConfig.adminFees.ADIB = Math.max(0, Number(document.getElementById('mgr-admin-adib').value) || 0);
+      appConfig.adminFees.BDC = Math.max(0, Number(document.getElementById('mgr-admin-bdc').value) || 0);
+      appConfig.adminFees.ABE = Math.max(0, Number(document.getElementById('mgr-admin-abe').value) || 0);
+      saveConfig();
+      recalculateAll();
+      showToast('تم حفظ الإعدادات والمصاريف الإدارية وتطبيقها فورًا', '💾');
+    }
+
+    function saveManagerDeltas() {
+      appConfig.rateDeltas.SAIB = Number(document.getElementById('mgr-delta-saib').value) || 0;
+      appConfig.rateDeltas.ADIB = Number(document.getElementById('mgr-delta-adib').value) || 0;
+      appConfig.rateDeltas.BDC = Number(document.getElementById('mgr-delta-bdc').value) || 0;
+      appConfig.rateDeltas.ABE = Number(document.getElementById('mgr-delta-abe').value) || 0;
+      saveConfig();
+      recalculateAll();
+      showToast('تم تحديث فروق نسب الفائدة على جميع الشرائح', '✅');
+    }
+
+    function saveManagerAudiSettings() {
+      const c = appConfig.audiCampaign;
+      c.rates[3] = Math.max(0, Number(document.getElementById('mgr-audi-r3').value) || 0);
+      c.rates[4] = Math.max(0, Number(document.getElementById('mgr-audi-r4').value) || 0);
+      c.rates[5] = Math.max(0, Number(document.getElementById('mgr-audi-r5').value) || 0);
+      c.adminPct = Math.max(0, Number(document.getElementById('mgr-audi-admin').value) || 0);
+      c.insurancePct = Math.max(0, Number(document.getElementById('mgr-audi-inspct').value) || 0);
+      c.insuranceFixed = Math.max(0, Number(document.getElementById('mgr-audi-insfix').value) || 0);
+      saveConfig();
+      renderAudiPortal();
+      recalculateAll();
+      showToast('تم حفظ وتطبيق تحديثات حملة Audi × بنك القاهرة', '🔥');
+    }
+
+    function updateAudiModelPrice(idx, val) {
+      appConfig.audiCampaign.models[idx].price = Math.max(100000, Number(val) || 0);
+      saveConfig();
+      renderAudiPortal();
+      recalculateAll();
+    }
+
+    function toggleAudiModelActive(idx) {
+      const activeCount = appConfig.audiCampaign.models.filter(m => m.active).length;
+      if (appConfig.audiCampaign.models[idx].active && activeCount <= 1) {
+        showToast('يجب إبقاء طراز واحد نشط على الأقل في الحملة', '⚠️');
+        return;
+      }
+      appConfig.audiCampaign.models[idx].active = !appConfig.audiCampaign.models[idx].active;
+      saveConfig();
+      renderManagerStudio();
+      renderAudiPortal();
+      recalculateAll();
+    }
+
+    function deleteAudiModel(idx) {
+      if (appConfig.audiCampaign.models.length <= 1) {
+        showToast('لا يمكن حذف آخر طراز في الحملة', '⚠️');
+        return;
+      }
+      appConfig.audiCampaign.models.splice(idx, 1);
+      saveConfig();
+      renderManagerStudio();
+      renderAudiPortal();
+      recalculateAll();
+    }
+
+    function addAudiCampaignModel() {
+      const year = document.getElementById('new-audi-year').value.trim() || '2026';
+      const car = document.getElementById('new-audi-car').value.trim();
+      const price = Number(document.getElementById('new-audi-price').value) || 0;
+      if (!car || price < 100000) {
+        showToast('برجاء إدخال اسم الطراز وسعر صحيح أولًا', '⚠️');
+        return;
+      }
+      appConfig.audiCampaign.models.push({
+        id: 'audi_custom_' + Date.now(),
+        year, car, price, active: true
+      });
+      document.getElementById('new-audi-car').value = '';
+      document.getElementById('new-audi-price').value = '';
+      saveConfig();
+      renderManagerStudio();
+      renderAudiPortal();
+      recalculateAll();
+      showToast(`تمت إضافة ${year} ${car} إلى حملة العروض`, '✅');
+    }
+
+    function addCustomBankProgram() {
+      const bankName = document.getElementById('custom-bank-name').value.trim();
+      const progName = document.getElementById('custom-prog-name').value.trim();
+      const minDp = Math.max(0, Number(document.getElementById('custom-min-dp').value) || 0);
+      const rate = Math.max(0, Number(document.getElementById('custom-rate').value) || 0);
+      const adminPct = Math.max(0, Number(document.getElementById('custom-admin').value) || 0);
+      if (!bankName || !progName) {
+        showToast('برجاء إدخال اسم البنك واسم البرنامج', '⚠️');
+        return;
+      }
+      appConfig.customPrograms.push({ bankName, progName, minDp, rate, adminPct });
+      document.getElementById('custom-bank-name').value = '';
+      document.getElementById('custom-prog-name').value = '';
+      saveConfig();
+      renderManagerStudio();
+      recalculateAll();
+      showToast(`تمت إضافة ${bankName} — ${progName}`, '✅');
+    }
+
+    function deleteCustomProgram(idx) {
+      appConfig.customPrograms.splice(idx, 1);
+      saveConfig();
+      renderManagerStudio();
+      recalculateAll();
+    }
+
+    function exportConfigJSON() {
+      const blob = new Blob([JSON.stringify(appConfig, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `arabiat-fi-rates-${appConfig.lastUpdated || 'export'}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل ملف إعدادات النسب JSON بنجاح', '⬇️');
+    }
+
+    function importConfigJSON(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          appConfig = loadConfig();
+          updateGlobalLastUpdated();
+          renderManagerStudio();
+          renderAudiPortal();
+          recalculateAll();
+          showToast('تم استيراد وتفعيل جدول النسب الجديد بنجاح', '✅');
+        } catch (err) {
+          showToast('ملف JSON غير صالح — برجاء التأكد من الملف', '⚠️');
+        }
+      };
+      reader.readAsText(file);
+      evt.target.value = '';
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeResetConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function confirmResetConfig() {
+      localStorage.removeItem(STORAGE_KEY);
+      appConfig = deepClone(DEFAULT_CONFIG);
+      saveConfig();
+      closeResetConfirmModal();
+      renderManagerStudio();
+      renderAudiPortal();
+      recalculateAll();
+      showToast('تمت استعادة النسب الأصلية المعتمدة بنجاح', '♻️');
+    }
+
+    /* -------------------------------------------------------------------------
+       8. WHATSAPP QUOTE GENERATORS & MOBILE-SAFE CLIPBOARD / DIRECT SEND
+       ------------------------------------------------------------------------- */
+    const DISCLAIMER_TEXT = '⚠️ الأرقام استرشادية وتخضع للشروط النهائية وموافقة جهة التمويل وتوافر السيارة وقت التعاقد.';
+
+    function copyTextSafely(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('contenteditable', 'true');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.left = '0';
+        ta.style.opacity = '0';
+        ta.style.fontSize = '16px';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          ta.setSelectionRange(0, text.length);
+        } catch (rangeErr) {
+          // Safe ignore
+        }
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast(successMsg || 'تم نسخ عرض السعر للواتساب بنجاح', '📲');
+        } else {
+          showToast('تعذر النسخ — استخدم زر "واتساب مباشر" للإرسال الفوري', '⚠️');
+        }
+      } catch (err) {
+        showToast('استخدم زر "واتساب مباشر" للإرسال الفوري على الموبايل', '⚠️');
+      }
+    }
+
+    function openWhatsAppDirectly(text) {
+      const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function buildSingleOfferWhatsAppText(idx) {
+      const o = latestEligibleOffers[idx];
+      if (!o) return null;
+      const ctx = getTab1Context();
+      return [
+        '🚗 *عرض تمويل استرشادي — Arabiat Egypt*',
+        '━━━━━━━━━━━━━━━━━━',
+        `• *السيارة:* ${ctx.carName}`,
+        `• *السعر:* ${fmtMoney(ctx.netPrice)}`,
+        `• *جهة التمويل:* ${o.bankName} (${o.programName})`,
+        `• *المقدم (${ctx.dpPct}%):* ${fmtMoney(ctx.downPayment)}`,
+        `• *مبلغ التمويل:* ${fmtMoney(ctx.loan)}`,
+        `• *المدة:* ${ctx.years} سنوات (${o.months} شهرًا)`,
+        `• *الفائدة السنوية:* ${fmtPct(o.flatRatePct)}`,
+        `• *القسط الشهري التقديري:* *${fmtMoney(o.monthly)}*`,
+        `• *المصاريف الإدارية:* ${o.adminFee === 0 ? '0 ج.م (مجانًا)' : fmtMoney(o.adminFee)}`,
+        `• *التأمين (سنة 1):* ${o.insFee === 0 ? 'بدون تأمين إجباري / هدية' : fmtMoney(o.insFee)}`,
+        ctx.netTradeIn > 0 ? `• *خصم الاستبدال (Trade-in):* - ${fmtMoney(ctx.netTradeIn)}` : null,
+        `• *صافي الكاش المطلوب عند الاستلام:* *${fmtMoney(o.netCashOut)}*`,
+        '━━━━━━━━━━━━━━━━━━',
+        DISCLAIMER_TEXT
+      ].filter(Boolean).join('\n');
+    }
+
+    function copySingleOfferWhatsApp(idx) {
+      const text = buildSingleOfferWhatsAppText(idx);
+      if (text) copyTextSafely(text, 'تم نسخ العرض للواتساب — جاهز للإرسال للعميل!');
+    }
+
+    function sendSingleOfferWhatsApp(idx) {
+      const text = buildSingleOfferWhatsAppText(idx);
+      if (text) openWhatsAppDirectly(text);
+    }
+
+    function buildTop3WhatsAppText() {
+      if (!latestEligibleOffers.length) return null;
+      const ctx = getTab1Context();
+      const top3 = latestEligibleOffers.slice(0, 3);
+      const blocks = top3.map((o, i) => [
+        `*${i + 1}) ${o.bankName}* (${o.programName})`,
+        `   - الفائدة: ${fmtPct(o.flatRatePct)} | القسط الشهري: *${fmtMoney(o.monthly)}*`,
+        `   - صافي كاش الاستلام: ${fmtMoney(o.netCashOut)}`
+      ].join('\n'));
+
+      return [
+        '🚗 *مقارنة أفضل عروض التمويل — Arabiat Egypt*',
+        `• السيارة: *${ctx.carName}* (${fmtMoney(ctx.netPrice)})`,
+        `• المقدم: ${fmtMoney(ctx.downPayment)} (${ctx.dpPct}%) | التمويل: ${fmtMoney(ctx.loan)} | المدة: ${ctx.years} سنوات`,
+        ctx.netTradeIn > 0 ? `• صافي خصم الاستبدال (Trade-in): ${fmtMoney(ctx.netTradeIn)}` : null,
+        '━━━━━━━━━━━━━━━━━━',
+        ...blocks,
+        '━━━━━━━━━━━━━━━━━━',
+        DISCLAIMER_TEXT
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyTop3WhatsApp() {
+      const text = buildTop3WhatsAppText();
+      if (!text) {
+        showToast('لا توجد عروض مؤهلة للنسخ حاليًا', '⚠️');
+        return;
+      }
+      copyTextSafely(text, 'تم نسخ مقارنة أفضل 3 عروض للواتساب!');
+    }
+
+    function sendTop3WhatsApp() {
+      const text = buildTop3WhatsAppText();
+      if (!text) {
+        showToast('لا توجد عروض مؤهلة للإرسال حاليًا', '⚠️');
+        return;
+      }
+      openWhatsAppDirectly(text);
+    }
+
+    function buildAudiSingleTenorWhatsAppText(years) {
+      const m = getSelectedAudiModel();
+      const camp = appConfig.audiCampaign;
+      const dpPct = Math.max(camp.minDownPct, Number(document.getElementById('audi-dp-pct').value) || 50);
+      const dp = Math.round(m.price * (dpPct / 100));
+      const loan = Math.max(0, m.price - dp);
+      const adminFee = Math.round(loan * (camp.adminPct / 100));
+      const insFee = Math.round(m.price * (camp.insurancePct / 100) + camp.insuranceFixed);
+      const tiVal = Math.max(0, Number(document.getElementById('audi-tradein-val').value) || 0);
+      const tiLoan = Math.max(0, Number(document.getElementById('audi-tradein-loan').value) || 0);
+      const netTi = Math.max(0, tiVal - tiLoan);
+      const prot = Math.max(0, Number(document.getElementById('audi-protection').value) || 0);
+      const lic = Math.max(0, Number(document.getElementById('audi-license').value) || 0);
+      const netCash = Math.max(0, dp + adminFee + insFee + prot + lic - netTi);
+
+      const calc = calcFlatLoan(loan, camp.rates[years], years);
+      return [
+        '🔥 *عرض Audi الحصري × بنك القاهرة — Arabiat Egypt*',
+        '━━━━━━━━━━━━━━━━━━',
+        `• *الطراز:* ${m.year} ${m.car}`,
+        `• *السعر الرسمي:* ${fmtMoney(m.price)}`,
+        `• *الدفعة المقدمة (${dpPct}%):* ${fmtMoney(dp)}`,
+        `• *مبلغ التمويل:* ${fmtMoney(loan)}`,
+        `• *المدة والفائدة:* ${years} سنوات (${years * 12} شهرًا) — *${camp.rates[years] === 0 ? '0% بدون فوائد' : fmtPct(camp.rates[years])}*`,
+        `• *القسط الشهري:* *${fmtMoney(calc.monthly)}*`,
+        `• *المصاريف الإدارية (${camp.adminPct}%):* ${fmtMoney(adminFee)}`,
+        `• *التأمين الإجباري (${camp.insurancePct}% + ${camp.insuranceFixed}):* ${fmtMoney(insFee)}`,
+        netTi > 0 ? `• *خصم الاستبدال (Trade-in):* - ${fmtMoney(netTi)}` : null,
+        `• *صافي الكاش عند الاستلام:* *${fmtMoney(netCash)}*`,
+        '━━━━━━━━━━━━━━━━━━',
+        '⏳ العرض سارٍ لفترة محدودة أو حتى نفاد الكمية.',
+        DISCLAIMER_TEXT
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyAudiSingleTenorWhatsApp(years) {
+      const m = getSelectedAudiModel();
+      copyTextSafely(buildAudiSingleTenorWhatsAppText(years), `تم نسخ عرض ${m.car} (${years} سنوات) للواتساب!`);
+    }
+
+    function sendAudiSingleTenorWhatsApp(years) {
+      openWhatsAppDirectly(buildAudiSingleTenorWhatsAppText(years));
+    }
+
+    function buildAudiFullWhatsAppText() {
+      const m = getSelectedAudiModel();
+      const camp = appConfig.audiCampaign;
+      const dpPct = Math.max(camp.minDownPct, Number(document.getElementById('audi-dp-pct').value) || 50);
+      const dp = Math.round(m.price * (dpPct / 100));
+      const loan = Math.max(0, m.price - dp);
+      const adminFee = Math.round(loan * (camp.adminPct / 100));
+      const insFee = Math.round(m.price * (camp.insurancePct / 100) + camp.insuranceFixed);
+      const tiVal = Math.max(0, Number(document.getElementById('audi-tradein-val').value) || 0);
+      const tiLoan = Math.max(0, Number(document.getElementById('audi-tradein-loan').value) || 0);
+      const netTi = Math.max(0, tiVal - tiLoan);
+      const prot = Math.max(0, Number(document.getElementById('audi-protection').value) || 0);
+      const lic = Math.max(0, Number(document.getElementById('audi-license').value) || 0);
+      const netCash = Math.max(0, dp + adminFee + insFee + prot + lic - netTi);
+
+      const c3 = calcFlatLoan(loan, camp.rates[3], 3);
+      const c4 = calcFlatLoan(loan, camp.rates[4], 4);
+      const c5 = calcFlatLoan(loan, camp.rates[5], 5);
+
+      return [
+        '🔥 *عرض Audi الخاص بالتعاون مع بنك القاهرة — Arabiat Egypt*',
+        '━━━━━━━━━━━━━━━━━━',
+        `🚘 *الطراز:* ${m.year} ${m.car}`,
+        `💰 *السعر:* ${fmtMoney(m.price)} | *المقدم (${dpPct}%):* ${fmtMoney(dp)} | *القرض:* ${fmtMoney(loan)}`,
+        '━━━━━━━━━━━━━━━━━━',
+        '*خيارات التقسيط المتاحة:*',
+        `1️⃣ *3 سنوات (0% بدون فوائد):* قسط شهري *${fmtMoney(c3.monthly)}*`,
+        `2️⃣ *4 سنوات (${fmtPct(camp.rates[4])}):* قسط شهري *${fmtMoney(c4.monthly)}*`,
+        `3️⃣ *5 سنوات (${fmtPct(camp.rates[5])}):* قسط شهري *${fmtMoney(c5.monthly)}*`,
+        '━━━━━━━━━━━━━━━━━━',
+        `• المصاريف الإدارية (${camp.adminPct}%): ${fmtMoney(adminFee)}`,
+        `• التأمين الإجباري (${camp.insurancePct}% + ${camp.insuranceFixed}): ${fmtMoney(insFee)}`,
+        netTi > 0 ? `• خصم الاستبدال (Trade-in): - ${fmtMoney(netTi)}` : null,
+        `• *صافي الكاش عند الاستلام:* *${fmtMoney(netCash)}*`,
+        '⏳ العرض لفترة محدودة أو حتى نفاد الكمية.',
+        DISCLAIMER_TEXT
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyAudiFullWhatsApp() {
+      const m = getSelectedAudiModel();
+      copyTextSafely(buildAudiFullWhatsAppText(), `تم نسخ العرض الكامل لـ ${m.car} للواتساب!`);
+    }
+
+    function sendAudiFullWhatsApp() {
+      openWhatsAppDirectly(buildAudiFullWhatsAppText());
+    }
+
+    function buildFree3WhatsAppText() {
+      const carName = document.getElementById('free-car-name').value || 'سيارة Arabiat Egypt';
+      const price = Math.max(0, Number(document.getElementById('free-car-price').value) || 0);
+      const tradeIn = Math.max(0, Number(document.getElementById('free-tradein').value) || 0);
+      const blocks = freeScenarios.map((s, idx) => {
+        const m = calcFreeScenarioMetrics(s, price, tradeIn);
+        return s.mode === 'cash'
+          ? `*${idx + 1}) ${s.title}:* صافي الدفع النقدي ${fmtMoney(m.netCashOut)}`
+          : `*${idx + 1}) ${s.title}:* مقدم ${m.dpPct}% (${fmtMoney(m.dp)}) | ${m.years}س | قسط *${fmtMoney(m.monthly)}*/شهر | كاش استلام ${fmtMoney(m.netCashOut)}`;
+      });
+      return [
+        '⚖️ *مقارنة بدائل السداد والتمويل — Arabiat Egypt*',
+        `• السيارة: *${carName}* (${fmtMoney(price)})`,
+        tradeIn > 0 ? `• خصم الاستبدال (Trade-in): ${fmtMoney(tradeIn)}` : null,
+        '━━━━━━━━━━━━━━━━━━',
+        ...blocks,
+        '━━━━━━━━━━━━━━━━━━',
+        DISCLAIMER_TEXT
+      ].filter(Boolean).join('\n');
+    }
+
+    function copyFree3WhatsApp() {
+      copyTextSafely(buildFree3WhatsAppText(), 'تم نسخ مقارنة الـ 3 سيناريوهات للواتساب!');
+    }
+
+    function sendFree3WhatsApp() {
+      openWhatsAppDirectly(buildFree3WhatsAppText());
+    }
+
+    /* -------------------------------------------------------------------------
+       9. NAVIGATION, RESET & TOAST HELPERS
+       ------------------------------------------------------------------------- */
+    function switchTab(tabNum) {
+      activeTab = tabNum;
+      for (let i = 1; i <= 4; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (!panel || !btn) continue;
+        const isAct = i === tabNum;
+        panel.classList.toggle('hidden', !isAct);
+        if (i === 4) {
+          btn.className = isAct
+            ? 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-amber-500 text-slate-950 shadow'
+            : 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-amber-300 hover:bg-slate-700 border border-amber-500/30';
+        } else if (i === 2) {
+          btn.className = isAct
+            ? 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-rose-600 text-white shadow'
+            : 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700';
+        } else {
+          btn.className = isAct
+            ? 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-blue-600 text-white shadow'
+            : 'tab-btn cursor-pointer min-h-[42px] px-2.5 sm:px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center justify-center sm:justify-start gap-1.5 bg-slate-800 text-slate-200 hover:bg-slate-700';
+        }
+      }
+      const mobBar = document.getElementById('mobile-sticky-bar');
+      if (mobBar) mobBar.classList.toggle('hidden', tabNum !== 1);
+
+      if (tabNum === 2) renderAudiPortal();
+      if (tabNum === 3) renderFreeComparator();
+      if (tabNum === 4) renderManagerStudio();
+    }
+
+    function resetInputsToDefault() {
+      luxuryManualOverride = false;
+      document.getElementById('car-preset').value = '';
+      document.getElementById('car-name').value = 'Volkswagen Tiguan 2026';
+      document.getElementById('car-price').value = 2500000;
+      document.getElementById('car-discount').value = 0;
+      document.getElementById('dp-slider').value = 40;
+      document.getElementById('dp-amount').value = 1000000;
+      document.getElementById('filter-insurance').value = 'all';
+      document.getElementById('filter-inquiry').value = 'standard';
+      document.getElementById('bank-filter-select').value = 'all';
+      document.getElementById('tradein-toggle').checked = false;
+      document.getElementById('tradein-panel').classList.add('hidden');
+      document.getElementById('ins-rate-pct').value = 2.5;
+      document.getElementById('protection-fee').value = 0;
+      document.getElementById('license-fee').value = 0;
+      document.getElementById('gift-ins-toggle').checked = false;
+      setProfile('employment', 'employee', true);
+      setProfile('condition', 'new', true);
+      setProfile('fuel', 'gas', true);
+      setYears(5);
+      showToast('تمت إعادة ضبط مدخلات الحاسبة', '🔄');
+    }
+
+    let toastTimer = null;
+    function showToast(msg, icon = '✅') {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    function initApp() {
+      try {
+        updateGlobalLastUpdated();
+        switchTab(1);
+        recalculateAll();
+      } catch (err) {
+        console.error('Initialization error:', err);
+        showToast('حدث خطأ أثناء تشغيل الحاسبة — أعد تحميل الصفحة', '⚠️');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
