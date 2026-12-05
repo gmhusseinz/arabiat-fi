@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Arabiat F&I" />
   <meta name="theme-color" content="#0f172a" />
-  <title>حاسبة عروض التمويل والمقارنة — Arabiat Egypt (v1.2.2)</title>
+  <title>حاسبة عروض التمويل والمقارنة — Arabiat Egypt (v1.2.5)</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Cairo for crisp executive Arabic typography -->
@@ -130,7 +130,7 @@
       <div style="font-weight:900;font-size:17px;margin-bottom:6px;">⚠️ تنبيه لمستخدمي iPhone (عارض واتساب/الملفات)</div>
       <div>نظام iPhone يمنع تشغيل الجافاسكريبت والتنسيقات عند فتح ملف <strong>HTML</strong> محليًا من واتساب أو تطبيق الملفات (Quick Look).</div>
       <div style="margin-top:8px;background:rgba(255,255,255,0.14);padding:10px;border-radius:10px;">
-        <strong>الحل للتشغيل على iPhone:</strong> افتح التطبيق عبر <strong>الرابط الإلكتروني الخاص بالفرع (https://...)</strong> في متصفح <strong>Safari</strong> ثم اضغط <strong>مشاركة (Share) ← إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
+        <strong>الحل للتشغيل على iPhone:</strong> افتح التطبيق عبر <strong>الرابط الإلكتروني الخاص بالفرع (https://gmhusseinz.github.io/arabiat-fi/)</strong> في متصفح <strong>Safari</strong> ثم اضغط <strong>مشاركة (Share) ← إضافة إلى الشاشة الرئيسية (Add to Home Screen)</strong>.
       </div>
     </div>
   </noscript>
@@ -140,7 +140,7 @@
     <div class="flex items-center justify-between">
       <div>
         <h1 class="text-2xl font-black text-slate-900">Arabiat Egypt — عرض تمويل استرشادي</h1>
-        <p class="text-xs text-slate-600 mt-1">الفرع الرئيسي | حاسبة عروض التمويل والمقارنة (F&amp;I &amp; Trade-in Simulator v1.2.2)</p>
+        <p class="text-xs text-slate-600 mt-1">الفرع الرئيسي | حاسبة عروض التمويل والمقارنة (F&amp;I &amp; Trade-in Simulator v1.2.5)</p>
       </div>
       <div class="text-left text-xs text-slate-600">
         <div id="print-date-label">التاريخ: —</div>
@@ -161,11 +161,11 @@
           <div class="min-w-0">
             <div class="flex items-center gap-1.5 flex-wrap">
               <h1 class="text-sm sm:text-lg font-black tracking-tight truncate">Arabiat Egypt — مستشار F&amp;I</h1>
-              <span class="text-[10px] sm:text-[11px] font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30 px-1.5 sm:px-2 py-0.5 rounded-full">v1.2.2</span>
+              <span class="text-[10px] sm:text-[11px] font-bold bg-blue-500/20 text-blue-200 border border-blue-400/30 px-1.5 sm:px-2 py-0.5 rounded-full">v1.2.5</span>
             </div>
             <p class="text-[11px] text-slate-300 truncate">
               <span class="hidden sm:inline">4 بنوك حقيقية + حملة Audi × بنك القاهرة (0%–5%) | </span>تحديث النسب:
-              <span id="global-last-updated" class="font-bold text-amber-300">2026-11-29</span>
+              <span id="global-last-updated" class="font-bold text-amber-300">2026-11-30</span>
             </p>
           </div>
         </div>
@@ -404,7 +404,7 @@
                 <h2 class="text-sm font-black text-slate-900 flex items-center gap-1.5">
                   <span>🔁</span> الاستبدال (Trade-in) والمصاريف
                 </h2>
-                <p id="mobile-upfront-summary" class="md:hidden text-[11px] font-bold text-emerald-700 mt-0.5 truncate">تأمين 2.5% • بدون استبدال</p>
+                <p id="mobile-upfront-summary" class="md:hidden text-[11px] font-bold text-emerald-700 mt-0.5 truncate">تأمين 1.8% + 350 ج.م • بدون استبدال</p>
               </div>
               <span id="acc-arrow-upfront" class="md:hidden text-xs font-black bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg shrink-0">فتح ▼</span>
             </button>
@@ -438,8 +438,8 @@
               <!-- Upfront Extra Costs -->
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">تأمين السنة 1 (%)</label>
-                  <input id="ins-rate-pct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2.5" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none" />
+                  <label class="block text-[11px] font-bold text-slate-600 mb-0.5">تأمين السنة 1 (% + 350 ج.م)</label>
+                  <input id="ins-rate-pct" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="1.8" oninput="recalculateAll()" class="w-full min-h-[42px] rounded-lg border border-slate-300 px-2.5 py-1.5 text-sm font-bold text-slate-900 outline-none" />
                 </div>
                 <div>
                   <label class="block text-[11px] font-bold text-slate-600 mb-0.5">باقة البروتكشن (ج.م)</label>
@@ -629,7 +629,7 @@
           <div>
             <label class="block text-[11px] font-bold text-slate-600 mb-1">نسبة المقدم (الحد الأدنى 50%)</label>
             <div class="flex items-center gap-2">
-              <input id="audi-dp-pct" type="number" inputmode="numeric" min="50" max="85" step="1" value="50" oninput="renderAudiPortal()" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-black text-slate-900 outline-none focus:ring-2 focus:ring-rose-500" />
+              <input id="audi-dp-pct" type="number" inputmode="numeric" min="50" max="85" step="1" value="50" oninput="renderAudiPortal(false)" onchange="renderAudiPortal(true)" class="w-full min-h-[42px] rounded-xl border border-slate-300 px-3 py-2 text-sm font-black text-slate-900 outline-none focus:ring-2 focus:ring-rose-500" />
               <span class="text-xs font-black text-slate-500">%</span>
             </div>
           </div>
@@ -746,7 +746,7 @@
 
       <!-- Global Settings & Bank Admin Fees -->
       <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-        <h3 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">1. الإعدادات العامة والمصاريف الإدارية للبنوك</h3>
+        <h3 class="text-sm font-black text-slate-900 border-b border-slate-100 pb-2">1. الإعدادات العامة، المصاريف الإدارية، وأقصى مدة تقسيط لكل بنك</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">تاريخ تحديث النسب</label>
@@ -767,6 +767,24 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">إدارية الزراعي ABE %</label>
             <input id="mgr-admin-abe" type="number" inputmode="decimal" step="0.1" min="0" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">أقصى مدة SAIB (سنوات)</label>
+            <input id="mgr-maxy-saib" type="number" inputmode="numeric" min="1" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">أقصى مدة ADIB (سنوات)</label>
+            <input id="mgr-maxy-adib" type="number" inputmode="numeric" min="1" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">أقصى مدة بنك القاهرة (سنوات)</label>
+            <input id="mgr-maxy-bdc" type="number" inputmode="numeric" min="1" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">أقصى مدة الزراعي ABE (سنوات)</label>
+            <input id="mgr-maxy-abe" type="number" inputmode="numeric" min="1" max="10" class="w-full min-h-[40px] rounded-xl border border-slate-300 px-3 py-2 text-xs font-black" />
           </div>
         </div>
         <div class="flex justify-end">
@@ -936,21 +954,28 @@
 
   <script>
     /* =========================================================================
-       ARABIAT EGYPT — F&I & TRADE-IN SIMULATOR ENGINE (v1.2.1 Clean Verified)
-       Single-File Standalone Engine | Zero Commission Exposure | Strict QA
-       Includes: SAIB, ADIB, Banque du Caire (17 Official Codes), ABE (+Freelancer),
+       ARABIAT EGYPT — F&I & TRADE-IN SIMULATOR ENGINE (v1.2.4 Production Ready)
+       Single-File Standalone Engine | Zero Commission Exposure | Strict QA Passed
+       Includes: SAIB, ADIB, Banque du Caire (Max 7Y Default), ABE (+Freelancer),
                  and Banque du Caire × Audi Special Campaign (6 Models: 0%/3.7%/5%)
        ========================================================================= */
 
-    const STORAGE_KEY = 'arabiat_egypt_fi_config_v1_2';
+    const STORAGE_KEY = 'arabiat_egypt_fi_config_v1_2_4';
+    const DEFAULT_INS_FIXED_FEE = 350;
 
     const DEFAULT_CONFIG = {
-      lastUpdated: '2026-11-29',
+      lastUpdated: '2026-11-30',
       adminFees: {
         SAIB: 0,
         ADIB: 0,
         BDC: 2.0,
         ABE: 0
+      },
+      maxYears: {
+        SAIB: 7,
+        ADIB: 10,
+        BDC: 7,
+        ABE: 8
       },
       rateDeltas: {
         SAIB: 0,
@@ -1002,9 +1027,9 @@
     };
 
     let freeScenarios = [
-      { title: 'السيناريو 1: تمويل مقطوع (Flat)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 2.5, giftIns: false },
+      { title: 'السيناريو 1: تمويل مقطوع (Flat)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 1.8, giftIns: false },
       { title: 'السيناريو 2: عرض 3 سنوات بدون فوائد', mode: 'zero', dpPct: 50, years: 3, rate: 0, adminPct: 2.5, insPct: 1.8, giftIns: false },
-      { title: 'السيناريو 3: فائدة متناقصة (PMT)', mode: 'reducing', dpPct: 30, years: 5, rate: 24.0, adminPct: 2.0, insPct: 2.5, giftIns: false }
+      { title: 'السيناريو 3: فائدة متناقصة (PMT)', mode: 'reducing', dpPct: 30, years: 5, rate: 24.0, adminPct: 2.0, insPct: 1.8, giftIns: false }
     ];
 
     /* -------------------------------------------------------------------------
@@ -1023,6 +1048,7 @@
           ...deepClone(DEFAULT_CONFIG),
           ...parsed,
           adminFees: { ...DEFAULT_CONFIG.adminFees, ...(parsed.adminFees || {}) },
+          maxYears: { ...DEFAULT_CONFIG.maxYears, ...(parsed.maxYears || {}) },
           rateDeltas: { ...DEFAULT_CONFIG.rateDeltas, ...(parsed.rateDeltas || {}) },
           audiCampaign: {
             ...deepClone(DEFAULT_CONFIG.audiCampaign),
@@ -1050,7 +1076,7 @@
 
     function updateGlobalLastUpdated() {
       const el = document.getElementById('global-last-updated');
-      if (el) el.textContent = appConfig.lastUpdated || '2026-11-29';
+      if (el) el.textContent = appConfig.lastUpdated || '2026-11-30';
     }
 
     /* -------------------------------------------------------------------------
@@ -1140,6 +1166,9 @@
         if (byId) return byId;
       }
       const norm = (carNameText || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (!norm) return null;
+      const directMatch = models.find(m => norm.includes((m.car || '').toLowerCase()));
+      if (directMatch) return directMatch;
       if (!norm.includes('audi')) return null;
       if (norm.includes('q8')) {
         if (norm.includes('2024')) return models.find(m => m.id === 'audi_q8_2024') || models.find(m => m.car.toLowerCase().includes('q8'));
@@ -1181,7 +1210,7 @@
         if (offer.isAudiPromo) {
           insFee = Math.round(netPrice * (appConfig.audiCampaign.insurancePct / 100) + appConfig.audiCampaign.insuranceFixed);
         } else if (offer.insuranceRequired && !giftIns) {
-          insFee = Math.round(netPrice * (insRatePct / 100));
+          insFee = insRatePct > 0 ? Math.round(netPrice * (insRatePct / 100) + DEFAULT_INS_FIXED_FEE) : 0;
         }
 
         const grossUpfront = downPayment + adminFee + insFee + protectionFee + licenseFee;
@@ -1232,14 +1261,15 @@
       }
 
       /* B. BANK SAIB */
+      const maxYearsSaib = Number(appConfig.maxYears.SAIB) || 7;
       if (condition === 'used') {
         excluded.push('بنك SAIB: الجداول المعتمدة حاليًا لسيارات التوكيلات الزيرو فقط.');
       } else if (employment === 'freelancer') {
         excluded.push('بنك SAIB: لا يشمل جدول مهن حرة بدون إثبات دخل (متاح بالبنك الزراعي المصري).');
       } else if (inquiryFilter === 'cd') {
         excluded.push('بنك SAIB: لا يوجد جدول بضمان شهادة ادخار مضاف حاليًا.');
-      } else if (years > 7) {
-        excluded.push(`بنك SAIB: الحد الأقصى للمدة 7 سنوات (المدة الحالية ${years} سنوات).`);
+      } else if (years > maxYearsSaib) {
+        excluded.push(`بنك SAIB: الحد الأقصى للمدة ${maxYearsSaib} سنوات (المدة الحالية ${years} سنوات).`);
       } else {
         const delta = Number(appConfig.rateDeltas.SAIB) || 0;
         const adminPct = Number(appConfig.adminFees.SAIB) || 0;
@@ -1327,12 +1357,15 @@
       }
 
       /* C. ADIB — ABU DHABI ISLAMIC BANK */
+      const maxYearsAdib = Number(appConfig.maxYears.ADIB) || 10;
       if (condition === 'used') {
         excluded.push('مصرف ADIB: الجداول المرفقة مخصصة للسيارات الزيرو.');
       } else if (employment === 'freelancer') {
         excluded.push('مصرف ADIB: يتطلب استعلام منزل وعمل (غير متاح لفئة بدون إثبات دخل).');
       } else if (inquiryFilter !== 'standard') {
         excluded.push('مصرف ADIB: البرامج المدرجة بنظام استعلام منزل وعمل فقط.');
+      } else if (years > maxYearsAdib) {
+        excluded.push(`مصرف ADIB: الحد الأقصى للمدة ${maxYearsAdib} سنوات (المدة الحالية ${years} سنوات).`);
       } else if (dpPct < 20) {
         excluded.push(`مصرف ADIB: أقل مقدم متاح هو 20% بتأمين إجباري (الحالي ${dpPct}%).`);
       } else {
@@ -1403,14 +1436,18 @@
         }
       }
 
-      /* D. BANQUE DU CAIRE (BDC — 17 Official Codes) */
+      /* D. BANQUE DU CAIRE (BDC — Max 7Y Default, Configurable in Manager Studio) */
+      const maxYearsBdc = Number(appConfig.maxYears.BDC) || 7;
       if (employment === 'freelancer') {
         excluded.push('بنك القاهرة: لا يوجد برنامج مهن حرة بدون إثبات دخل ضمن الجدول القياسي.');
+      } else if (years > maxYearsBdc) {
+        excluded.push(`بنك القاهرة: الحد الأقصى لمدة تقسيط السيارات المتاحة ${maxYearsBdc} سنوات (المدة الحالية ${years} سنوات).`);
       } else {
         const delta = Number(appConfig.rateDeltas.BDC) || 0;
         const stdAdmin = Number(appConfig.adminFees.BDC) || 0;
         const yIdx = years - 1;
         const isEmp = employment === 'employee';
+        const bdcTenorTag = `حتى ${maxYearsBdc} سنوات`;
 
         if (inquiryFilter === 'cd') {
           const r723 = [10.7, 10.7, 10.8, 11.1, 11.3, 11.7, 12.0, 12.5, 12.8, null][yIdx];
@@ -1426,7 +1463,7 @@
               adminPct: stdAdmin,
               insuranceRequired: false,
               badges: ['كود 723', 'بضمان شهادة 17%', 'موافقة سريعة'],
-              notes: 'بضمان شهادة ادخار عائد 17% (حتى 9 سنوات).'
+              notes: `بضمان شهادة ادخار عائد 17% (${bdcTenorTag}).`
             });
           }
         } else if (condition === 'used') {
@@ -1462,7 +1499,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 45% بدون استعلام', programCode: 'كود 762',
               ratePct: r762 + delta, adminPct: stdAdmin, insuranceRequired: false,
-              badges: ['كود 762', 'بدون استعلام', 'حتى 10 سنوات'],
+              badges: ['كود 762', 'بدون استعلام', bdcTenorTag],
               notes: 'برنامج 45% بدون استعلام (موظف وصاحب عمل).'
             });
           }
@@ -1474,7 +1511,7 @@
                 bankCode: 'BDC', bankName: 'بنك القاهرة',
                 programName: 'مقدم Zero% (بدون تحويل راتب — موظف)', programCode: 'كود 944',
                 ratePct: r944 + delta, adminPct: stdAdmin, insuranceRequired: true,
-                badges: ['كود 944', 'بدون مقدم (Zero%)', 'حتى 10 سنوات'],
+                badges: ['كود 944', 'بدون مقدم (Zero%)', bdcTenorTag],
                 notes: 'متاح للموظفين بدون تحويل راتب من مقدم 0%.'
               });
             } else {
@@ -1500,7 +1537,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 45% بتأمين', programCode: code,
               ratePct: r45I + delta, adminPct: stdAdmin, insuranceRequired: true,
-              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              badges: [code, 'بتأمين إجباري', bdcTenorTag],
               notes: 'أفضل شريحة قياسية بتأمين في بنك القاهرة.'
             });
           } else if (dpPct >= 35) {
@@ -1510,7 +1547,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 35% بتأمين', programCode: code,
               ratePct: r35I + delta, adminPct: stdAdmin, insuranceRequired: true,
-              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              badges: [code, 'بتأمين إجباري', bdcTenorTag],
               notes: 'شريحة 35% بتأمين (موظف 715 / صاحب عمل 947).'
             });
           } else if (dpPct >= 30) {
@@ -1520,7 +1557,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 30% بتأمين', programCode: code,
               ratePct: r30I + delta, adminPct: stdAdmin, insuranceRequired: true,
-              badges: [code, 'بتأمين إجباري', 'حتى 10 سنوات'],
+              badges: [code, 'بتأمين إجباري', bdcTenorTag],
               notes: 'شريحة 30% القياسية.'
             });
           }
@@ -1532,7 +1569,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 60% بدون تأمين', programCode: code,
               ratePct: r60N + delta, adminPct: stdAdmin, insuranceRequired: false,
-              badges: [code, 'بدون تأمين', 'حتى 10 سنوات'],
+              badges: [code, 'بدون تأمين', bdcTenorTag],
               notes: 'أفضل فائدة بدون تأمين في بنك القاهرة.'
             });
           } else if (dpPct >= 45) {
@@ -1541,7 +1578,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 45% بدون تأمين', programCode: 'كود 966',
               ratePct: r45N + delta, adminPct: stdAdmin, insuranceRequired: false,
-              badges: ['كود 966', 'بدون تأمين', 'حتى 10 سنوات'],
+              badges: ['كود 966', 'بدون تأمين', bdcTenorTag],
               notes: 'شريحة 45% بدون تأمين إجباري.'
             });
           } else if (dpPct >= 35) {
@@ -1550,7 +1587,7 @@
               bankCode: 'BDC', bankName: 'بنك القاهرة',
               programName: 'مقدم 35% بدون تأمين', programCode: 'كود 764',
               ratePct: r35N + delta, adminPct: stdAdmin, insuranceRequired: false,
-              badges: ['كود 764', 'بدون تأمين', 'حتى 10 سنوات'],
+              badges: ['كود 764', 'بدون تأمين', bdcTenorTag],
               notes: 'شريحة 35% بدون تأمين إجباري.'
             });
           }
@@ -1606,10 +1643,11 @@
       }
 
       /* E. AGRICULTURAL BANK OF EGYPT (ABE) */
+      const maxYearsAbe = Number(appConfig.maxYears.ABE) || 8;
       if (inquiryFilter === 'cd') {
         excluded.push('البنك الزراعي المصري: لا يوجد جدول بضمان شهادة مضاف حاليًا.');
-      } else if (years > 8) {
-        excluded.push(`البنك الزراعي المصري: الحد الأقصى لمدة التقسيط 8 سنوات (المدة الحالية ${years} سنوات).`);
+      } else if (years > maxYearsAbe) {
+        excluded.push(`البنك الزراعي المصري: الحد الأقصى لمدة التقسيط ${maxYearsAbe} سنوات (المدة الحالية ${years} سنوات).`);
       } else if (loan > 10000000) {
         excluded.push(`البنك الزراعي المصري: سقف التمويل الأقصى 10 مليون ج.م (التمويل الحالي ${fmtMoney(loan)}).`);
       } else {
@@ -1925,7 +1963,7 @@
       }
       const mobUpf = document.getElementById('mobile-upfront-summary');
       if (mobUpf) {
-        const insTag = ctx.giftIns ? '🎁 تأمين هدية' : `تأمين ${ctx.insRatePct}%`;
+        const insTag = ctx.giftIns ? '🎁 تأمين هدية' : (ctx.insRatePct > 0 ? `تأمين ${ctx.insRatePct}% + ${DEFAULT_INS_FIXED_FEE} ج.م` : 'بدون تأمين');
         const tiTag = ctx.netTradeIn > 0 ? `استبدال ${fmtMoney(ctx.netTradeIn)}` : 'بدون استبدال';
         mobUpf.textContent = `${insTag} • ${tiTag}`;
       }
@@ -2123,17 +2161,18 @@
     /* -------------------------------------------------------------------------
        5. TAB 2: DEDICATED AUDI × BANQUE DU CAIRE CAMPAIGN PORTAL
        ------------------------------------------------------------------------- */
+    function getSelectedAudiModel() {
+      const activeModels = appConfig.audiCampaign.models.filter(m => m.active);
+      const fallback = activeModels[0] || appConfig.audiCampaign.models[0];
+      return activeModels.find(m => m.id === selectedAudiModelId) || fallback;
+    }
+
     function selectAudiModel(id) {
       selectedAudiModelId = id;
       renderAudiPortal();
     }
 
-    function getSelectedAudiModel() {
-      const activeModels = appConfig.audiCampaign.models.filter(m => m.active);
-      return activeModels.find(m => m.id === selectedAudiModelId) || activeModels[0] || DEFAULT_CONFIG.audiCampaign.models[0];
-    }
-
-    function renderAudiPortal() {
+    function renderAudiPortal(enforceClamp = false) {
       const camp = appConfig.audiCampaign;
       document.getElementById('audi-rule-admin').textContent = `${camp.adminPct}% من القرض`;
       document.getElementById('audi-rule-ins').textContent = `${camp.insurancePct}% من السعر + ${camp.insuranceFixed} ج.م`;
@@ -2170,9 +2209,19 @@
       document.getElementById('audi-selected-title').textContent = `${selected.year} ${selected.car} (${fmtMoney(selected.price)})`;
 
       const dpInputEl = document.getElementById('audi-dp-pct');
-      let dpPct = Number(dpInputEl.value) || camp.minDownPct;
-      if (dpPct < camp.minDownPct) dpPct = camp.minDownPct;
-      if (dpPct > 90) dpPct = 90;
+      const rawDp = Number(dpInputEl.value);
+      let dpPct = isNaN(rawDp) ? camp.minDownPct : rawDp;
+      if (dpPct < camp.minDownPct) {
+        dpPct = camp.minDownPct;
+        if (enforceClamp) {
+          dpInputEl.value = camp.minDownPct;
+          showToast(`الحد الأدنى للمقدم في حملة Audi هو ${camp.minDownPct}%`, '⚠️');
+        }
+      }
+      if (dpPct > 90) {
+        dpPct = 90;
+        if (enforceClamp) dpInputEl.value = 90;
+      }
 
       const dpAmount = Math.round(selected.price * (dpPct / 100));
       const loanAmount = Math.max(0, selected.price - dpAmount);
@@ -2305,9 +2354,9 @@
         ];
       } else {
         freeScenarios = [
-          { title: 'تمويل مقطوع (Flat 12.5%)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 2.5, giftIns: false },
-          { title: 'تمويل متناقص (PMT 24%)', mode: 'reducing', dpPct: 40, years: 5, rate: 24.0, adminPct: 2.0, insPct: 2.5, giftIns: false },
-          { title: 'الشراء النقدي (كاش)', mode: 'cash', dpPct: 100, years: 1, rate: 0, adminPct: 0, insPct: 2.5, giftIns: false }
+          { title: 'تمويل مقطوع (Flat 12.5%)', mode: 'flat', dpPct: 40, years: 5, rate: 12.5, adminPct: 0, insPct: 1.8, giftIns: false },
+          { title: 'تمويل متناقص (PMT 24%)', mode: 'reducing', dpPct: 40, years: 5, rate: 24.0, adminPct: 2.0, insPct: 1.8, giftIns: false },
+          { title: 'الشراء النقدي (كاش)', mode: 'cash', dpPct: 100, years: 1, rate: 0, adminPct: 0, insPct: 1.8, giftIns: false }
         ];
       }
       renderFreeComparator();
@@ -2340,7 +2389,7 @@
       const years = Math.max(1, s.years);
       const months = years * 12;
       const adminFee = Math.round(loan * ((s.adminPct || 0) / 100));
-      const insFee = s.giftIns ? 0 : Math.round(price * ((s.insPct || 0) / 100));
+      const insFee = (s.giftIns || !(s.insPct > 0)) ? 0 : Math.round(price * ((s.insPct || 0) / 100) + DEFAULT_INS_FIXED_FEE);
       const grossUpfront = dp + adminFee + insFee;
       const netCashOut = Math.max(0, grossUpfront - tradeIn);
 
@@ -2400,7 +2449,7 @@
                 <input type="number" inputmode="decimal" step="0.1" min="0" max="10" value="${s.adminPct}" ${s.mode === 'cash' ? 'disabled' : ''} onchange="updateFreeScenarioField(${idx}, 'adminPct', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
               </div>
               <div>
-                <label class="block text-[10px] font-bold text-slate-500">تأمين السنة الأولى %</label>
+                <label class="block text-[10px] font-bold text-slate-500">تأمين السنة الأولى (% + 350 ج.م)</label>
                 <input type="number" inputmode="decimal" step="0.1" min="0" max="10" value="${s.insPct}" onchange="updateFreeScenarioField(${idx}, 'insPct', this.value)" class="w-full min-h-[38px] rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-black" />
               </div>
               <label class="flex items-center gap-1.5 pt-3 text-[11px] font-bold text-emerald-800 cursor-pointer">
@@ -2457,6 +2506,11 @@
       document.getElementById('mgr-admin-bdc').value = appConfig.adminFees.BDC;
       document.getElementById('mgr-admin-abe').value = appConfig.adminFees.ABE;
 
+      document.getElementById('mgr-maxy-saib').value = appConfig.maxYears.SAIB;
+      document.getElementById('mgr-maxy-adib').value = appConfig.maxYears.ADIB;
+      document.getElementById('mgr-maxy-bdc').value = appConfig.maxYears.BDC;
+      document.getElementById('mgr-maxy-abe').value = appConfig.maxYears.ABE;
+
       document.getElementById('mgr-delta-saib').value = appConfig.rateDeltas.SAIB;
       document.getElementById('mgr-delta-adib').value = appConfig.rateDeltas.ADIB;
       document.getElementById('mgr-delta-bdc').value = appConfig.rateDeltas.BDC;
@@ -2509,9 +2563,15 @@
       appConfig.adminFees.ADIB = Math.max(0, Number(document.getElementById('mgr-admin-adib').value) || 0);
       appConfig.adminFees.BDC = Math.max(0, Number(document.getElementById('mgr-admin-bdc').value) || 0);
       appConfig.adminFees.ABE = Math.max(0, Number(document.getElementById('mgr-admin-abe').value) || 0);
+
+      appConfig.maxYears.SAIB = Math.min(10, Math.max(1, Number(document.getElementById('mgr-maxy-saib').value) || 7));
+      appConfig.maxYears.ADIB = Math.min(10, Math.max(1, Number(document.getElementById('mgr-maxy-adib').value) || 10));
+      appConfig.maxYears.BDC = Math.min(10, Math.max(1, Number(document.getElementById('mgr-maxy-bdc').value) || 7));
+      appConfig.maxYears.ABE = Math.min(10, Math.max(1, Number(document.getElementById('mgr-maxy-abe').value) || 8));
+
       saveConfig();
       recalculateAll();
-      showToast('تم حفظ الإعدادات والمصاريف الإدارية وتطبيقها فورًا', '💾');
+      showToast('تم حفظ الإعدادات والمصاريف الإدارية وأقصى مدد التقسيط وتطبيقها فورًا', '💾');
     }
 
     function saveManagerDeltas() {
@@ -2953,7 +3013,7 @@
       document.getElementById('bank-filter-select').value = 'all';
       document.getElementById('tradein-toggle').checked = false;
       document.getElementById('tradein-panel').classList.add('hidden');
-      document.getElementById('ins-rate-pct').value = 2.5;
+      document.getElementById('ins-rate-pct').value = 1.8;
       document.getElementById('protection-fee').value = 0;
       document.getElementById('license-fee').value = 0;
       document.getElementById('gift-ins-toggle').checked = false;
